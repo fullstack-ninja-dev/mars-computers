@@ -22,7 +22,7 @@ Not implemented:
 - Automated tests, applied/tested RLS policies, production email, or deployment.
 - PC builder (later phase), payments, checkout, or delivery.
 
-Node.js, npm, and Git are installed. The terminal initially retained its old PATH; commands used the installations under C:\Program Files. Dependencies and package-lock.json are installed. TypeScript and the production build passed; lint's one configuration warning was fixed and requires the final rerun. Browser checks and SQL/RLS tests have not run. A read-only Supabase API probe returned HTTP 401; verify the project URL/publishable key before live integration. No database changes were made.
+Node.js, npm, and Git are installed. The terminal initially retained its old PATH; commands used the installations under C:\Program Files. Dependencies and package-lock.json are installed. TypeScript and the production build passed; lint's one configuration warning was fixed and requires the final rerun. Browser checks and SQL/RLS tests have not run. The initial raw Supabase API probe returned HTTP 401, but a subsequent read-only supabase-js request reached PostgREST and returned HTTP 404 / PGRST205 because public.categories is absent from the schema cache. The supplied public settings work for that client request; review and apply the database migration before catalogue integration. No database changes were made. Both requested Supabase packages are installed, and lint and TypeScript checks pass.
 
 The initial local commit is being prepared with the owner's supplied identity. The remote is https://github.com/fullstack-ninja-dev/mars-computers.git. No push is requested or performed.
 
@@ -86,7 +86,7 @@ Confirmed:
 - GST treatment remains pending; use a label without assuming inclusion or rate.
 
 Next:
-- Verify Supabase URL/publishable key after the HTTP 401 probe.
+- Review and apply the Supabase foundation migration; the JavaScript-client test reports a missing public.categories table, not a rejected key.
 - Confirm GST treatment before real pricing is published.
 
 Before live integration:

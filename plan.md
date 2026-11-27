@@ -12,7 +12,7 @@ Latest owner decisions supersede conflicting proposal text below:
 - Git identity: fullstackninjadev / fullstackninjadev@gmail.com.
 - Repository: https://github.com/fullstack-ninja-dev/mars-computers.git. Prepare a local initial commit; do not push without approval.
 - Node.js/npm/Git installed. Dependencies installed; TypeScript and production build passed. Lint configuration warning corrected, with final rerun pending.
-- Supabase public configuration supplied; read-only API probe returned HTTP 401. Verify URL/key before live integration. No migration applied or database data changed.
+- Supabase public configuration supplied. The initial raw API probe returned HTTP 401, but a subsequent supabase-js read-only request reached PostgREST and returned PGRST205: public.categories is missing. The client request accepts the supplied public settings; review/apply the migration before live integration. Both Supabase packages are installed; lint and TypeScript checks pass. No migration applied or database data changed.
 - Demo catalogue remains active. Authentication, staff administration, live queries, and SQL/RLS verification are still pending.
 
 ## Updated Plan — Authoritative Requirements and Architecture

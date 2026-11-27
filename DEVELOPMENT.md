@@ -9,7 +9,7 @@
 - Node.js/npm/Git installed; dependency installation completed with zero reported vulnerabilities and a generated lockfile.
 - TypeScript and production build passed. Minor lint configuration warning fixed; final rerun pending.
 - Owner approved Supabase-only, clean retail design, and peripherals; GST label pending confirmation.
-- Public Supabase client foundation added; API probe returned HTTP 401. Verify public credentials before integration.
+- Public Supabase client foundation added. The initial raw HTTP probe returned 401, but the subsequent supabase-js request reached PostgREST and returned PGRST205 (public.categories missing). Public settings work for that request; review/apply the migration before integration. Both Supabase packages are installed; lint and TypeScript checks pass.
 - Pending: browser review, automated tests, SQL/RLS tests, and initial local commit. No remote push requested.
 
 ## 2. Supabase integration
