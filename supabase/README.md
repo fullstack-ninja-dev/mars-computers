@@ -1,0 +1,66 @@
+# Supabase catalogue setup
+
+## Current implementation
+
+The website defaults to a synthetic demo catalogue. Live catalogue queries are implemented but have not been verified against an applied database schema.
+
+No migrations have been applied by the assistant, and no prices or user accounts have been inserted.
+
+## Apply migrations
+
+Review and run these SQL files in order in your project's Supabase SQL Editor:
+
+1. `migrations/202611270001_catalogue_foundation.sql`
+2. `migrations/202611270002_catalogue_search.sql`
+
+The first migration is for a fresh project. Do not rerun it blindly against an existing schema. The second adds the generated full-text search column used by the website.
+
+Keep the `private` schema out of the exposed API schemas. Do not disable RLS to resolve a failed query.
+
+## Data requirements
+
+Add categories before products, since products reference a category ID. Product category names should match the initial navigation:
+
+Processors, Motherboards, Memory, Graphics cards, Storage, Power supplies, Cases, Cooling, Monitors, Keyboards, Mice, Headsets.
+
+Products must have `status = 'published'` to appear publicly. Product availability is one of `in_stock`, `limited_stock`, `out_of_stock`, or `enquire`. Specifications currently render string values only.
+
+Insert approved data through trusted project administration while the staff interface is being developed. Do not enter real confidential prices until RLS has been tested. No automatic demo seed is applied to the hosted project.
+
+## Enable live mode
+
+Configure `CATALOGUE_SOURCE=supabase` in your local environment or hosting configuration. It is a server-side setting and must not use a NEXT_PUBLIC_ prefix.
+
+The public settings are `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. The supplied public project values are currently configured as fallbacks.
+
+Restart the server and rebuild a production deployment after changing the data source. Use `CATALOGUE_SOURCE=demo` to explicitly return to synthetic fixtures.
+
+Live mode never silently falls back to demo products. Database failures show an unavailable-catalogue error. An empty published catalogue shows no matching products. The website does not distinguish database failure from out-of-stock by presenting either as stock availability.
+
+## Access verification before launch
+
+Test direct REST requests using anonymous, approved dealer, unapproved dealer, suspended dealer, staff, and owner identities.
+
+Verify:
+- Only published products are visible anonymously.
+- No anonymous read or write access to prices, dealer profiles, staff roles, or pricing controls.
+- Dealers cannot approve themselves, change staff roles, or update prices.
+- Hidden product prices and the disabled global toggle cannot be bypassed.
+- Suspended accounts lose price access even if their login session still exists.
+- Staff and owner permissions match the intended roles.
+
+The six current unit tests cover catalogue helpers and public product mapping, not RLS, real database pagination, authentication, or security guarantees.
+
+## Rollback-only SQL security regression tests
+
+`tests/catalogue_rls.sql` exercises the actual grants and RLS policies after both migrations are applied. Run it as the database's trusted `postgres` role against a disposable Supabase development database only. It creates synthetic Auth users, catalogue rows, prices, and an assertion helper within one transaction, then rolls everything back. Fixed fixture IDs intentionally fail on collision instead of overwriting data.
+
+Use a SQL runner configured to stop on the first error (for psql, enable `ON_ERROR_STOP`). Run the entire file in a single connection. Success means reaching the final `ROLLBACK` without errors; a failed assertion is not a passing test. If a runner stops early, roll back the transaction or close that connection before continuing. Do not run individual sections or commit the fixtures. Do not use production, real dealer identities, or real prices.
+
+Coverage includes anonymous published-product reads and protected-table denial; approved, unapproved, and suspended dealer access; hidden, draft, archived, and missing prices; global visibility; same-session suspension and approval revocation; profile isolation; denied self-approval and role escalation; staff price editing; owner staff suspension; and suspended staff access denial.
+
+The SQL suite has been authored but has not been executed against Supabase. It does not replace direct REST tests, authentication/session tests, storage tests, browser checks, or public-cache/metadata inspection. Never infer hosted security from unit tests or SQL review alone.
+
+## Next milestone
+
+Dealer login, session refresh, invitation acceptance, account approval views, staff administration, storage policies, and database security integration tests remain unimplemented. The server client's cookie writer is intentionally a no-op for the current public-read milestone; it is not a complete Auth implementation.

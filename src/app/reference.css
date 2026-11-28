@@ -1,0 +1,180 @@
+/* Screenshot-informed layout; original branding and demo artwork. */
+:root { --background: #f7f7f7; --accent: #232829; --text: #232829; --border: #e6e6e6; }
+.reference-container { width: min(1480px, calc(100% - 64px)); margin-inline: auto; }
+.demo-banner { background: #303032; color: white; font-size: 11px; padding: 4px 16px; }
+
+.utility-bar { background: #756a59; color: white; border: 0; }
+.utility-bar .retail-container { max-width: 1544px; padding-block: 5px; }
+html { scroll-padding-top: 150px; }
+.reference-container > *, .reference-banner-inner > *, .reference-category-grid > *, .reference-footer-grid > * { min-width: 0; }
+.reference-footer-grid { overflow-wrap: anywhere; }
+.reference-banner { background: linear-gradient(110deg, #042b96, #081b58 45%, #141d29 75%, #454238); color: white; overflow: hidden; }
+.reference-banner-inner { max-width: 1700px; margin: auto; min-height: 610px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 60px 70px; }
+.reference-banner-copy { position: relative; z-index: 1; }
+.banner-kicker { font-size: 12px; letter-spacing: .12em; font-weight: 700; }
+.reference-banner h1 { font-size: clamp(42px, 5vw, 78px); line-height: 1.05; font-weight: 700; letter-spacing: -.035em; margin-bottom: 24px; }
+.reference-banner-copy > p:not(.banner-kicker) { color: #d9e4ff; font-size: 19px; }
+.banner-link { display: inline-flex; gap: 32px; align-items: center; padding: 14px 24px; border: 1px solid #ffffff80; margin-top: 12px; }
+.banner-link:hover { background: #ffffff18; }
+.banner-disclosure { display: block; color: #c0c9dd; font-size: 11px; margin-top: 24px; }
+.reference-banner-art { position: relative; height: 430px; }
+.banner-light { position: absolute; inset: -60px; background: radial-gradient(ellipse, #528ce466, transparent 70%); }
+.banner-case { position: absolute; height: 430px; max-height: none; width: 85%; right: 0; transform: rotate(-6deg); }
+.banner-graphics { position: absolute; height: 230px; max-height: none; width: 75%; left: -30px; bottom: -20px; filter: drop-shadow(0 25px 25px #0008); }
+.banner-wordmark { position: absolute; right: 20px; top: 10px; font-size: 30px; letter-spacing: .15em; }
+.banner-wordmark span { display: block; font-size: 10px; letter-spacing: .3em; }
+.reference-benefits { display: grid; grid-template-columns: repeat(4, 1fr); background: white; padding: 24px max(24px, calc((100vw - 1480px) / 2)); gap: 24px; }
+.reference-benefits > div { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; }
+.reference-benefits > div > span { grid-row: span 2; font-size: 34px; }
+.reference-benefits strong { font-size: 13px; text-transform: uppercase; }
+.reference-benefits small { font-size: 12px; color: var(--muted); }
+.reference-promos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; padding-top: 60px; }
+.reference-promo { min-height: 280px; padding: 24px; position: relative; background: #e9edf0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: end; text-align: center; }
+.reference-promo .component-art { height: 180px; }
+.reference-promo h2 { font-size: 24px; margin: 8px 0; }
+.reference-promo span { font-size: 13px; }
+.processor-promo { background: #ece8e4; }
+.storage-promo { background: #e5eaf1; }
+.reference-wide-promos { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+.wide-promo { display: flex; align-items: center; min-height: 270px; padding: 35px; overflow: hidden; background: #dde9eb; }
+.wide-promo > div { flex: 1; }
+.wide-promo h2 { font-size: 32px; }
+.wide-promo .component-art { width: 45%; height: 220px; }
+.wide-promo span { font-size: 13px; }
+.access-promo { background: #e9e1ec; }
+.reference-heading { text-align: center; font-size: 30px; font-weight: 400; margin: 0 0 48px; }
+.reference-categories { padding-block: 65px; }
+.reference-category-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px; }
+.reference-category-grid > a { text-align: center; font-size: 15px; }
+.category-picture { aspect-ratio: 1; max-width: 180px; border-radius: 50%; background: #eeeff1; margin: auto auto 20px; display: grid; place-items: center; padding: 14px; }
+.category-picture .component-art { height: auto; max-height: 100%; aspect-ratio: 4 / 3; }
+.reference-category-grid > a:hover { text-decoration: underline; }
+.reference-showcase { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 25px; margin-bottom: 65px; }
+.showcase-wide { background: #111821; color: white; display: flex; align-items: center; padding: 35px; min-height: 330px; overflow: hidden; }
+.showcase-wide > div { flex: 1; }
+.showcase-wide h2 { font-size: 32px; }
+.showcase-wide .component-art { width: 45%; height: 280px; max-height: none; }
+.showcase-wide span, .showcase-small span { font-size: 12px; }
+.showcase-small { background: #e5e8ef; padding: 20px; text-align: center; }
+.showcase-small .component-art { height: 210px; }
+.showcase-small h2 { font-size: 20px; margin: 10px 0; }
+.power-showcase { background: #e6e1da; }
+.collection-tabs { display: flex; justify-content: center; gap: 40px; margin-bottom: 16px; }
+
+.collection-tabs button { border: 0; border-bottom: 2px solid transparent; padding: 12px 0; background: none; color: #626262; font-size: 23px; cursor: pointer; }
+.collection-tabs button.selected { border-bottom-color: #232829; color: #232829; }
+.collection-disclosure { text-align: center; font-size: 11px; color: var(--muted); margin-bottom: 36px; }
+.reference-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
+.reference-product-grid .product-card { border: 0; background: transparent; }
+.reference-product-grid .product-art { height: 280px; background: white; border-radius: 4px; padding: 20px; }
+.reference-product-grid .component-art { max-height: 240px; }
+.reference-product-grid .product-copy { padding: 20px 0; border: 0; }
+.reference-product-grid .product-copy h3 { font-size: 14px; font-weight: 400; min-height: 3.9em; overflow-wrap: anywhere; }
+.reference-product-grid .stock { min-height: 3.2em; }
+.reference-product-grid .product-card { display: flex; flex-direction: column; }
+.reference-product-grid .product-copy { flex: 1; }
+.reference-product-grid .product-card:hover { box-shadow: none; }
+.reference-product-grid .product-art { flex-shrink: 0; }
+.reference-product-grid .price-notice { color: #232829; }
+.see-all-products { display: table; margin: 40px auto 0; font-size: 14px; border-bottom: 1px solid; padding-bottom: 4px; }
+.reference-brands { padding-block: 65px; text-align: center; }
+.reference-brands .reference-heading { margin-bottom: 14px; }
+.brand-placeholder-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 25px; margin-top: 35px; }
+.brand-placeholder-grid > a { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.brand-placeholder { font-size: 23px; font-weight: 700; letter-spacing: .08em; min-height: 90px; display: flex; flex-direction: column; justify-content: center; }
+.brand-placeholder span { font-size: 9px; letter-spacing: .15em; }
+.brand-placeholder-grid small { font-size: 11px; color: var(--muted); }
+.reference-footer-benefits { background: #e5e6e9; padding-block: 40px; }
+.reference-footer-benefits > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 25px; text-align: center; }
+.reference-footer-benefits strong { display: block; font-size: 20px; font-weight: 400; }
+.reference-footer-benefits span { font-size: 12px; }
+.reference-footer { background: white; }
+.reference-footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 65px; padding-block: 65px; font-size: 13px; }
+.reference-footer-grid h2 { font-size: 16px; margin-bottom: 24px; font-weight: 600; }
+.reference-footer-grid a { display: block; margin-bottom: 9px; }
+.reference-footer-grid a:hover { text-decoration: underline; }
+.reference-footer-grid p { color: var(--muted); }
+.footer-wordmark { font-size: 30px; letter-spacing: .08em; display: block; margin-bottom: 20px; }
+.footer-wordmark span { display: block; font-size: 10px; letter-spacing: .3em; }
+.contact-pending { font-size: 11px; color: var(--muted); }
+.reference-copyright { background: #eeeff1; padding-block: 22px; font-size: 11px; }
+.reference-copyright > div { display: flex; justify-content: space-between; gap: 20px; }
+.button:hover { background: #424849; }
+.text-link, .detail-link { color: #232829; }
+.auth-form > div { margin-bottom: 18px; }
+.auth-error { color: #a32929; }
+.account-actions { margin-top: 24px; }
+@media (max-width: 1200px) {
+  .reference-banner-inner { min-height: 480px; padding: 45px; }
+  .reference-banner-art { height: 340px; }
+  .banner-case { height: 350px; }
+  .reference-product-grid .product-art { height: 220px; }
+  .reference-footer-grid { gap: 30px; }
+}
+@media (max-width: 800px) {
+  .reference-container { width: calc(100% - 32px); }
+  .reference-banner-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .reference-benefits > div { min-width: 0; }
+  .wide-promo > div, .showcase-wide > div { min-width: 0; }
+  .wide-promo .component-art, .showcase-wide .component-art { flex-shrink: 0; }
+  .reference-banner-inner { padding: 30px; min-height: 400px; }
+  .reference-banner-copy > p:not(.banner-kicker) { font-size: 15px; }
+  .reference-banner-art { height: 280px; }
+  .banner-case { height: 290px; }
+  .banner-graphics { height: 160px; }
+  .banner-wordmark { display: none; }
+  .reference-benefits { grid-template-columns: repeat(2, 1fr); padding: 20px; gap: 20px; }
+  .reference-promos { gap: 15px; padding-top: 30px; }
+  .reference-promo { padding: 15px; min-height: 220px; }
+  .reference-promo .component-art { height: 130px; }
+  .reference-promo h2 { font-size: 18px; }
+  .wide-promo { padding: 22px; min-height: 220px; }
+  .wide-promo h2 { font-size: 24px; }
+  .reference-category-grid { grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .reference-showcase { grid-template-columns: 1fr 1fr; }
+  .showcase-wide { grid-column: 1 / -1; }
+  .reference-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .brand-placeholder-grid { grid-template-columns: repeat(3, 1fr); }
+  .reference-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; padding-block: 40px; }
+  .reference-footer-benefits > div { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 480px) {
+  .reference-banner-inner { grid-template-columns: 1fr; padding: 28px 20px; }
+  .reference-banner-art { height: 230px; margin-top: 20px; }
+  .banner-case { height: 250px; width: 70%; }
+  .banner-graphics { left: 0; width: 65%; bottom: 0; }
+  .reference-promos { grid-template-columns: 1fr; }
+  .reference-promo { flex-direction: row; text-align: left; min-height: 160px; gap: 16px; }
+  .reference-promo .component-art { width: 50%; }
+  .reference-wide-promos { grid-template-columns: 1fr; gap: 16px; }
+  .reference-heading { font-size: 25px; margin-bottom: 30px; }
+  .category-picture { padding: 8px; margin-bottom: 12px; }
+  .category-picture .component-art { height: auto; }
+  .reference-category-grid > a { font-size: 12px; }
+  .reference-categories { padding-block: 40px; }
+  .collection-tabs { flex-wrap: wrap; }
+  .collection-tabs button { font-size: 16px; }
+  .reference-product-grid { gap: 12px; }
+  .reference-product-grid .product-art { height: 160px; padding: 8px; }
+  .reference-product-grid .product-copy h3 { font-size: 12px; }
+  .showcase-wide { padding: 20px; min-height: 250px; }
+  .showcase-wide h2 { font-size: 26px; }
+  .showcase-small { padding: 12px; }
+  .showcase-small .component-art { height: 150px; }
+  .showcase-small h2 { font-size: 16px; }
+  .reference-footer-benefits > div { grid-template-columns: repeat(2, 1fr); text-align: left; }
+  .reference-footer-grid { gap: 25px; }
+  .footer-store { grid-column: 1 / -1; }
+  .reference-copyright > div { flex-direction: column; gap: 8px; }
+  .reference-banner h1 { font-size: clamp(32px, 10vw, 42px); }
+  .banner-link { gap: 16px; padding: 12px 16px; font-size: 14px; }
+  .reference-benefits { column-gap: 12px; padding-inline: 16px; }
+  .reference-benefits > div { grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; }
+  .reference-benefits > div > span { font-size: 25px; }
+  .reference-benefits strong { font-size: 11px; }
+  .reference-benefits small { font-size: 10px; }
+  .reference-category-grid { gap: 20px 12px; }
+  .collection-tabs { gap: 8px 16px; }
+  .collection-tabs button { min-height: 44px; }
+  .reference-footer-grid { column-gap: 20px; }
+}

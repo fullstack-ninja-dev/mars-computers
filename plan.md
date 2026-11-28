@@ -1,10 +1,29 @@
 # Mars Computers — Website Plan
 
-Status: Revised dealer-catalogue proposal based on the owner's requirements. Next.js is selected; Supabase is the recommended backend pending approval. Planning only; no website implementation has started.
+Status: Implementation underway with Next.js and the approved Supabase-only backend. Public demo catalogue is implemented; UI-first retail redesign is underway before authentication and staff administration.
+
+## Accessibility and touch validation
+
+- Added automated axe WCAG-tagged scans at 390px and 1280px for six public routes and open navigation/search states, plus touch-emulated mobile category navigation and search tests.
+- Improved utility-bar and inactive collection-button contrast; underlined breadcrumb links so they do not rely only on colour.
+- Latest validation passed: lint, TypeScript, production build, 14 unit tests, and all 23 Edge browser tests. Configured axe scans reported no violations, not proof of full WCAG conformance.
+- Manual screen-reader review, physical-device testing, actual browser zoom, direct reference-screenshot comparison, and authenticated account rendering remain pending. Authentication stays disabled. No hosted database changes or pushes performed.
+
+## UI repair validation — latest
+
+- Controlled navigation uses one open-panel state; desktop panels align to triggers, and mobile navigation uses in-flow accordion groups. Mobile search is in-flow and focuses its input on opening. Escape restores focus to a visible control.
+- Removed obsolete reference-header CSS. Added `@playwright/test`, `playwright.config.ts`, and `tests/browser/responsive.spec.ts`; browser tests use locally installed Microsoft Edge and an automatically managed production server on port 3100.
+- Validation passed: ESLint, TypeScript, 14 unit tests, production build, and all 20 Edge browser tests.
+- Browser checks cover widths 320, 375, 390, 480, 768, 1024, 1280, and 1920; seven routes including empty/404 states and disabled account redirect; horizontal page overflow; single-panel behaviour; dropdown bounds/alignment; outside click; Escape focus; navigation dismissal; search keyboard flow; collection controls; scroll/breakpoint changes; and orientation/reflow.
+- Repeat browser checks with `npm run build` followed by `npm run test:browser`. Edge must be installed; this configuration is environment-specific. Screenshots and traces are generated under ignored `test-results/`.
+- Direct visual comparison with all seven reference screenshots, physical touch devices, actual browser zoom, full accessibility audit, and authenticated account rendering remain unverified. Narrow-viewport reflow is not an actual browser-zoom test. Synthetic artwork and unverified business details remain placeholders. No hosted database changes or pushes were performed.
 
 ## Owner Confirmation and Setup Progress
 
 Latest owner decisions supersede conflicting proposal text below:
+- Latest priority: build the UI first, closely matching Vedant Computers' retail storefront. Initial implementation includes a searchable header, category navigation/sidebar, promotional panels, category tiles, compact product cards, and responsive layouts with original demo illustrations. Mars branding, private pricing, and no-checkout scope remain intact.
+- Catalogue/product UI refinement completed: search-preserving category sidebar, linked breadcrumbs, original product-detail illustrations, availability-specific labels, same-category related products, and disabled enquiry placeholders. Responsive styles added; lint, TypeScript, all six existing catalogue tests, and production build passed. Browser visual/accessibility review remains pending; authentication and staff administration are not implemented.
+- Vedant's homepage fetch returned a verification screen; exact visual fidelity has not been verified. Owner screenshots and browser/mobile visual review are pending. Do not describe this initial approximation as an identical reproduction.
 - Supabase-only backend approved.
 - Clean, light retail design approved instead of the earlier dark/gaming direction.
 - Peripherals included: monitors, keyboards, mice, headsets initially.
@@ -13,7 +32,8 @@ Latest owner decisions supersede conflicting proposal text below:
 - Repository: https://github.com/fullstack-ninja-dev/mars-computers.git. Prepare a local initial commit; do not push without approval.
 - Node.js/npm/Git installed. Dependencies installed; TypeScript and production build passed. Lint configuration warning corrected, with final rerun pending.
 - Supabase public configuration supplied. The initial raw API probe returned HTTP 401, but a subsequent supabase-js read-only request reached PostgREST and returned PGRST205: public.categories is missing. The client request accepts the supplied public settings; review/apply the migration before live integration. Both Supabase packages are installed; lint and TypeScript checks pass. No migration applied or database data changed.
-- Demo catalogue remains active. Authentication, staff administration, live queries, and SQL/RLS verification are still pending.
+
+- Demo catalogue remains active. Basic server-side login/logout, dealer-route session refresh, and a protected account-status page are implemented, disabled by default via DEALER_AUTH_ENABLED. No registration or private-price retrieval was added. Invitation acceptance, recovery, staff administration, live catalogue verification, and SQL/RLS verification remain pending. Latest validation: lint, TypeScript, 14 unit tests, and production build pass. No hosted migrations or account provisioning performed.
 
 ## Updated Plan — Authoritative Requirements and Architecture
 
@@ -531,3 +551,17 @@ Start with Next.js + TypeScript + Tailwind CSS, selected shadcn/ui components, a
 If the catalogue is small and updates are infrequent, omit Sanity initially and use local structured data.
 
 The next step is to discuss and approve this proposal, not begin implementation.
+- Check disabled toggle, missing prices, archived products, cross-user access, and stale sessions.
+- Check search edge cases, empty results, malformed pages, mobile layouts, accessibility.
+- Test a representative 1,000+ record database and image bandwidth, not just in-memory fixtures.
+- Verify business content, tax display, image rights, contacts, and privacy text.
+- Select commercial-eligible hosting, configure domain/email, verify quotas and backup restore.
+- Remove demo data and noindex only after production approval.
+
+## 6. Later PC builder
+- Structured, staff-maintainable manufacturer-backed compatibility data.
+- CPU socket/chipset/BIOS; RAM generation/capacity; case/form factor/clearance.
+- GPU dimensions/connectors; PSU headroom; storage slots/lane sharing; cooler support.
+- Compatible/incompatible/unknown states, explanations, and change revalidation.
+- Dealer-only eligible totals; no public price leaks via totals or shared builds.
+- Enquiry summary only: no checkout, payments, or delivery.

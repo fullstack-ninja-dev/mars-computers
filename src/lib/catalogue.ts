@@ -18,16 +18,17 @@ export type Category = (typeof categories)[number];
 export type PublicProduct = {
   slug: string;
   name: string;
-  category: Category;
+  category: string;
+  isDemo: boolean;
   model: string;
-  availability: "In stock" | "Limited stock" | "Enquire";
+  availability: "In stock" | "Limited stock" | "Out of stock" | "Enquire";
   description: string;
   specifications: Record<string, string>;
 };
 
 // Synthetic examples only. No prices or confidential dealer data belong here.
 // Replace this repository with paginated public Supabase queries in the next phase.
-const examples: Omit<PublicProduct, "slug" | "availability">[] = [
+const examples: Omit<PublicProduct, "slug" | "availability" | "isDemo">[] = [
   { name: "Orbit six-core processor", category: "Processors", model: "CPU-6", description: "A demo processor for the Mars component catalogue.", specifications: { Cores: "6", Socket: "Demo socket A", Verification: "Synthetic specifications — not a real product" } },
   { name: "Atlas micro-ATX motherboard", category: "Motherboards", model: "MB-MATX", description: "A demo motherboard with structured specification fields.", specifications: { Socket: "Demo socket A", Memory: "DDR5", "Form factor": "Micro-ATX", Verification: "Synthetic specifications — not a compatibility guarantee" } },
   { name: "Nova 32 GB memory kit", category: "Memory", model: "RAM-32", description: "A demo dual-module desktop memory kit.", specifications: { Capacity: "32 GB", Type: "DDR5", Modules: "2", Verification: "Synthetic specifications" } },
@@ -48,6 +49,7 @@ export const demoProducts: PublicProduct[] = Array.from({ length: 1200 }, (_, in
   return {
     ...example,
     slug: `demo-part-${number}`,
+    isDemo: true,
     name: `${example.name} · ${number}`,
     model: `${example.model}-${number}`,
     availability: index % 7 === 0 ? "Enquire" : index % 5 === 0 ? "Limited stock" : "In stock",
@@ -63,7 +65,8 @@ export function searchCatalogue(query: string, category: string, requestedPage: 
     (!term || `${product.name} ${product.model} ${product.category}`.toLowerCase().includes(term)),
   );
   const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
-  const page = Math.min(Math.max(1, requestedPage), pages);
+  const normalizedPage = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const page = Math.min(normalizedPage, pages);
   return {
     products: matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
     total: matches.length,

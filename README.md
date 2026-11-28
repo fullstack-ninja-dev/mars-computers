@@ -16,10 +16,10 @@ Implemented in source:
 - Default noindex metadata to keep demo content out of search engines.
 
 Not implemented:
-- Real Supabase queries or image uploads.
+- Verified live database integration or image uploads. Public Supabase query code is implemented, but the hosted schema and policies still need verification.
 - Dealer login, invitation acceptance, recovery, or session handling.
 - Staff admin panel, bulk imports, or dealer provisioning.
-- Automated tests, applied/tested RLS policies, production email, or deployment.
+- Applied/tested RLS policies, production email, or deployment. Six catalogue/data-mapping unit tests are implemented and passing.
 - PC builder (later phase), payments, checkout, or delivery.
 
 Node.js, npm, and Git are installed. The terminal initially retained its old PATH; commands used the installations under C:\Program Files. Dependencies and package-lock.json are installed. TypeScript and the production build passed; lint's one configuration warning was fixed and requires the final rerun. Browser checks and SQL/RLS tests have not run. The initial raw Supabase API probe returned HTTP 401, but a subsequent read-only supabase-js request reached PostgREST and returned HTTP 404 / PGRST205 because public.categories is absent from the schema cache. The supplied public settings work for that client request; review and apply the database migration before catalogue integration. No database changes were made. Both requested Supabase packages are installed, and lint and TypeScript checks pass.
@@ -48,6 +48,16 @@ The editor refused access to `.env.example` as a security restriction; no templa
 | NEXT_PUBLIC_SITE_URL | Approved base URL for auth redirect validation |
 
 Create `.env.local` locally when integration begins; it is ignored by Git. The browser-client foundation reads public variables with the owner's supplied public project configuration as a fallback. It is not used by catalogue pages yet. A publishable key is intentionally public, but privileged credentials must never be included in that configuration. Never put a privileged key in a NEXT_PUBLIC_ variable, a browser component, chat, or source control. Public keys are not an authorisation boundary; correctly tested RLS policies are mandatory.
+
+## Catalogue data source
+
+`CATALOGUE_SOURCE` defaults to `demo`. Set it to `supabase` to query published products from the database after applying both migrations. Restart the server and rebuild the production deployment after changing modes.
+
+Live mode uses explicit public-field selection, indexed full-text search, and database pagination. It never silently substitutes synthetic products on a database failure. Product prices are not queried. Category navigation currently uses the initial fixed category list.
+
+Run `npm run test` for the six catalogue/data-mapping unit tests. Tests, lint, TypeScript, and production build passed for this milestone. These checks do not verify hosted RLS or complete authentication.
+
+See `supabase/README.md` for migration order and live-mode setup. Neither migration has been applied by the assistant.
 
 ## Database foundation
 
