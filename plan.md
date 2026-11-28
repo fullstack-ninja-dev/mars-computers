@@ -1,10 +1,71 @@
 # Mars Computers — Website Plan
 
-Status: Implementation underway with Next.js and the approved Supabase-only backend. Public demo catalogue is implemented; UI-first retail redesign is underway before authentication and staff administration.
 
-## Catalogue regression milestone — latest
+Status: Public demo storefront and responsive navigation are implemented and automated checks pass. Basic dealer authentication is implemented but disabled pending live Supabase security verification. Staff administration and production launch remain pending.
 
-- Owner authorised commit/push; storefront milestone `97e577a` was pushed to `origin/main`.
+## Progress checklist — current source of truth
+
+Checked items mean the stated implementation or validation is complete, not that the website is production-ready. Historical milestone notes below record earlier results.
+
+### Completed
+
+- [x] Approve Next.js + TypeScript + Supabase-only architecture and light retail design.
+- [x] Confirm twelve component/peripheral categories, private dealer pricing, and no-checkout scope.
+- [x] Set up application, dependencies, Git repository, and development tools.
+- [x] Implement homepage with promotional sections, category tiles, product previews, brands section, and footer.
+- [x] Implement controlled navigation with mutually exclusive panels, aligned desktop dropdowns, mobile accordions, search focus, and dismissal interactions.
+- [x] Implement 1,200 clearly labelled synthetic demo products with server-rendered search, category filters, and pagination.
+- [x] Implement product details, specification tables, availability labels, breadcrumbs, and same-category related products.
+- [x] Add attributed representative category photos and image credits; these are not exact demo-model photos.
+- [x] Implement empty/404 handling and catalogue error boundary.
+- [x] Keep contact/enquiry actions inert, show GST confirmation pending, and retain demo noindex metadata.
+- [x] Implement public-field-only Supabase query code and explicit demo/live modes; live integration is not verified.
+- [x] Author foundation/search migrations and rollback-only SQL RLS tests; these have not been applied/executed against the hosted project.
+- [x] Implement basic server-side dealer login/logout, session refresh, and protected account-status page, disabled by default.
+- [x] Pass lint, TypeScript, 14 unit tests, and production build.
+- [x] Pass all 28 Edge browser tests, including navigation, viewport bounds at eight widths, catalogue flows, disabled-auth boundaries, axe scans, and touch emulation.
+- [x] Add separate UI review tooling, generate 18 desktop/mobile captures, and document manual acceptance procedures; visual approval remains pending.
+- [x] Commit and push storefront milestone `97e577a` and regression milestone `bc4fa08` to `origin/main`.
+
+### Remaining — UI acceptance
+
+- [ ] Direct visual comparison against all seven Vedant reference screenshots and owner design approval.
+- [ ] Actual 200% browser zoom, manual screen-reader review, and physical-device testing.
+- [ ] Enabled-authentication account-page rendering and interaction tests.
+
+### Remaining — backend and administration
+
+- [ ] Review/apply hosted migrations and verify live catalogue queries and database pagination.
+- [ ] Execute SQL RLS and direct API tests for anonymous/dealer/staff/owner access, isolation, revoked accounts, and visibility toggles.
+- [ ] Verify Supabase Auth configuration, including disabled public signup, before enabling authentication.
+- [ ] Implement invitation acceptance/password setup, password recovery, and production SMTP.
+- [ ] Connect protected dealer-price retrieval/display without public or shared-cache disclosure.
+- [ ] Build protected staff admin for catalogue, stock, prices, visibility, dealer provisioning/approval/suspension, and owner-only staff permissions.
+- [ ] Add image uploads/storage policies, category-specific forms, CSV preview/import/export, bulk updates, and bounded audit records.
+- [ ] Validate a repeatable 1,000+ record database seed, performance, imports, and non-developer staff workflows.
+
+### Remaining — business content and launch
+
+- [ ] Confirm GST treatment, price-list policy, staff/dealer counts, and expected traffic.
+- [ ] Supply verified catalogue/specifications, actual product photos, branding, contacts, address, hours, and legal business details.
+- [ ] Add about/visit/contact and privacy pages; complete production SEO, sitemap, and canonical/filter-indexing strategy.
+- [ ] Select commercial-eligible hosting, domain, email provider, quota monitoring, and backup/restore ownership.
+- [ ] Complete launch acceptance and staff handover; remove demo content/noindex only after approval.
+- [ ] Later phase: implement and validate the compatibility-aware PC builder separately.
+
+## UI acceptance preparation — latest
+
+- Added `playwright.review.config.ts` and a separate `tests/review/ui-review.spec.ts` suite, leaving normal browser regression coverage unchanged.
+- Generated 18 desktop/mobile review captures at 390px and 1920px covering homepage, catalogue, filtered catalogue, product detail, empty search, missing product, disabled login, and open components/search panels.
+- Added `docs/ui-acceptance.md` with a seven-reference mapping table, owner approval record, and manual actual-zoom, screen-reader, and physical-device procedures. Reference mapping and direct visual comparison remain pending; capture success is not visual acceptance.
+- Validation passed: lint, TypeScript, production build, 14 unit tests, all 28 browser regressions, and all 18 review-capture tests.
+- Owner authorised committing and pushing the updated plan, review configuration, capture suite, and acceptance checklist to `origin/main`.
+- Authentication remains disabled. No hosted database changes, account provisioning, or invitations were performed. Generated review reports/screenshots remain ignored local artefacts.
+
+## Catalogue regression milestone
+
+
+- Owner authorised commit/push; storefront milestone `97e577a` and catalogue-regression milestone `bc4fa08` were pushed to `origin/main`.
 - Added five browser regressions for filtered pagination, search-preserving category links and empty-state reset, malformed/clamped page parameters, disabled-auth account redirect and credential-form absence, and demo product placeholders/disabled enquiries/related products/noindex metadata.
 - Lint, TypeScript, 14 unit tests, and all 28 Edge browser tests passed. The existing production build passed before this test/documentation-only follow-up.
 - These preview checks do not prove live price secrecy or hosted RLS. Authentication remains disabled; no hosted migrations, provisioning, or invitations performed.
@@ -15,30 +76,37 @@ Status: Implementation underway with Next.js and the approved Supabase-only back
 - Added automated axe WCAG-tagged scans at 390px and 1280px for six public routes and open navigation/search states, plus touch-emulated mobile category navigation and search tests.
 - Improved utility-bar and inactive collection-button contrast; underlined breadcrumb links so they do not rely only on colour.
 - Latest validation passed: lint, TypeScript, production build, 14 unit tests, and all 23 Edge browser tests. Configured axe scans reported no violations, not proof of full WCAG conformance.
-- Manual screen-reader review, physical-device testing, actual browser zoom, direct reference-screenshot comparison, and authenticated account rendering remain pending. Authentication stays disabled. No hosted database changes or pushes performed.
 
-## UI repair validation — latest
+- Manual screen-reader review, physical-device testing, actual browser zoom, direct reference-screenshot comparison, and authenticated account rendering remain pending. Authentication stays disabled. No hosted database changes were performed; pushes were completed in the later milestones listed above.
+
+
+## UI repair validation — historical milestone
 
 - Controlled navigation uses one open-panel state; desktop panels align to triggers, and mobile navigation uses in-flow accordion groups. Mobile search is in-flow and focuses its input on opening. Escape restores focus to a visible control.
 - Removed obsolete reference-header CSS. Added `@playwright/test`, `playwright.config.ts`, and `tests/browser/responsive.spec.ts`; browser tests use locally installed Microsoft Edge and an automatically managed production server on port 3100.
 - Validation passed: ESLint, TypeScript, 14 unit tests, production build, and all 20 Edge browser tests.
 - Browser checks cover widths 320, 375, 390, 480, 768, 1024, 1280, and 1920; seven routes including empty/404 states and disabled account redirect; horizontal page overflow; single-panel behaviour; dropdown bounds/alignment; outside click; Escape focus; navigation dismissal; search keyboard flow; collection controls; scroll/breakpoint changes; and orientation/reflow.
 - Repeat browser checks with `npm run build` followed by `npm run test:browser`. Edge must be installed; this configuration is environment-specific. Screenshots and traces are generated under ignored `test-results/`.
-- Direct visual comparison with all seven reference screenshots, physical touch devices, actual browser zoom, full accessibility audit, and authenticated account rendering remain unverified. Narrow-viewport reflow is not an actual browser-zoom test. Synthetic artwork and unverified business details remain placeholders. No hosted database changes or pushes were performed.
+
+- Direct visual comparison with all seven reference screenshots, physical touch devices, actual browser zoom, full accessibility audit, and authenticated account rendering remain unverified. Narrow-viewport reflow is not an actual browser-zoom test. Representative category photos and unverified business details remain placeholders. No hosted database changes were performed; pushes were completed in the later milestones listed above.
 
 ## Owner Confirmation and Setup Progress
 
 Latest owner decisions supersede conflicting proposal text below:
 - Latest priority: build the UI first, closely matching Vedant Computers' retail storefront. Initial implementation includes a searchable header, category navigation/sidebar, promotional panels, category tiles, compact product cards, and responsive layouts with original demo illustrations. Mars branding, private pricing, and no-checkout scope remain intact.
-- Catalogue/product UI refinement completed: search-preserving category sidebar, linked breadcrumbs, original product-detail illustrations, availability-specific labels, same-category related products, and disabled enquiry placeholders. Responsive styles added; lint, TypeScript, all six existing catalogue tests, and production build passed. Browser visual/accessibility review remains pending; authentication and staff administration are not implemented.
-- Vedant's homepage fetch returned a verification screen; exact visual fidelity has not been verified. Owner screenshots and browser/mobile visual review are pending. Do not describe this initial approximation as an identical reproduction.
+
+
+- Catalogue/product UI refinement completed: search-preserving category sidebar, linked breadcrumbs, original product-detail illustrations, availability-specific labels, same-category related products, and disabled enquiry placeholders. Responsive styles added; lint, TypeScript, all six existing catalogue tests, and production build passed. Manual visual/accessibility acceptance remains pending. Basic authentication was implemented in a later milestone but remains disabled; staff administration is not implemented.
+- Vedant's homepage fetch returned a verification screen; exact visual fidelity has not been verified. Seven owner reference screenshots are available in `vedant/`; direct visual comparison and manual browser/mobile review remain pending. Do not describe this initial approximation as an identical reproduction.
 - Supabase-only backend approved.
 - Clean, light retail design approved instead of the earlier dark/gaming direction.
 - Peripherals included: monitors, keyboards, mice, headsets initially.
 - GST treatment unconfirmed; show a pending-confirmation label, not an assumed tax rate or inclusion.
 - Git identity: fullstackninjadev / fullstackninjadev@gmail.com.
-- Repository: https://github.com/fullstack-ninja-dev/mars-computers.git. Prepare a local initial commit; do not push without approval.
-- Node.js/npm/Git installed. Dependencies installed; TypeScript and production build passed. Lint configuration warning corrected, with final rerun pending.
+
+
+- Repository: https://github.com/fullstack-ninja-dev/mars-computers.git. Owner-approved commits `97e577a` and `bc4fa08` have been pushed to `origin/main`.
+- Node.js/npm/Git installed. Dependencies installed; TypeScript and production build passed. Lint configuration warning corrected; latest lint, TypeScript, unit tests, browser tests, and production build passed.
 - Supabase public configuration supplied. The initial raw API probe returned HTTP 401, but a subsequent supabase-js read-only request reached PostgREST and returned PGRST205: public.categories is missing. The client request accepts the supplied public settings; review/apply the migration before live integration. Both Supabase packages are installed; lint and TypeScript checks pass. No migration applied or database data changed.
 
 - Demo catalogue remains active. Basic server-side login/logout, dealer-route session refresh, and a protected account-status page are implemented, disabled by default via DEALER_AUTH_ENABLED. No registration or private-price retrieval was added. Invitation acceptance, recovery, staff administration, live catalogue verification, and SQL/RLS verification remain pending. Latest validation: lint, TypeScript, 14 unit tests, and production build pass. No hosted migrations or account provisioning performed.
@@ -255,14 +323,17 @@ No checkout or delivery phase is currently scheduled.
 
 ### J. Remaining Decisions
 
-- Approve Supabase-only versus optional Sanity Free for public content.
-- Confirm category list and whether peripherals are included.
+
+
+- [x] Supabase-only backend approved; no Sanity integration planned.
+- [x] Twelve component/peripheral categories confirmed.
 - Confirm GST-inclusive or GST-exclusive price presentation and whether all dealers use one price list; personalised tier pricing is not assumed.
 - Provide business identity, location, opening hours, contacts, logo/images, and domain details.
 - Select a commercial-eligible hosting provider and production SMTP solution after checking current terms and limits.
 - Confirm staff count, dealer count, expected traffic, and backup responsibility.
 
-Recommended next step: approve Next.js + Supabase Free + the staff admin panel, then proceed to design. No paid services are committed and no developer-only price editing workflow is planned.
+
+Next steps: finish manual UI acceptance, then verify the live Supabase schema, RLS, and Auth configuration before enabling authentication or connecting private prices. Staff administration follows the verified backend foundation. No paid services are committed.
 
 ---
 
@@ -512,6 +583,67 @@ If published prices are omitted, use an explicit “Contact for price” label. 
 - Confirm applicable service costs and permissions.
 - Provide a short guide for product updates.
 - Establish ownership of accounts, backups/export, and ongoing maintenance.
+
+No phase should add checkout or delivery unless separately requested and planned.
+
+## 10. Budget and Operational Notes
+
+Confirm current provider pricing and commercial-use terms before committing. Potential costs include:
+- Domain registration.
+- Website hosting.
+- CMS usage and editor seats.
+- Image storage/bandwidth.
+- Optional transactional email if an enquiry form is selected.
+- Ongoing content updates and maintenance.
+
+Avoid promising a permanently free setup. Estimate costs after catalogue size, editing needs, and expected traffic are known.
+
+## 11. Future Options — Not Part of the Initial Release
+
+- Product comparison.
+- Customer-selected component enquiry lists without checkout.
+- Custom PC build enquiries.
+- Dedicated search service.
+- Integration with store inventory software.
+- Additional languages.
+- Online ordering, payments, and delivery as a separately scoped project.
+
+Keeping catalogue data separate from the UI will help future expansion, but this plan does not guarantee a plug-and-play commerce upgrade.
+
+## 12. Decisions Needed Before Implementation
+
+1. Approximately how many products will be listed at launch?
+2. Should visitors see prices, or only “Contact for price”?
+3. Who will update products and stock status, and how frequently?
+4. Prefer a clean retail design, a dark gaming design, or a mix?
+5. Are a logo, brand colours, and product photographs available?
+6. What is the store location, currency, and preferred enquiry channel?
+7. Will the site list parts only, or also prebuilt PCs, laptops, and services?
+8. What budget is available for hosting, CMS, and maintenance?
+9. Is there an existing domain or hosting account?
+10. Is a contact form necessary, or are phone/WhatsApp/email links enough?
+
+## Proposed Decision
+
+Start with Next.js + TypeScript + Tailwind CSS, selected shadcn/ui components, and Sanity for catalogue management, deployed to a commercial-suitable Vercel plan.
+
+If the catalogue is small and updates are infrequent, omit Sanity initially and use local structured data.
+
+The next step is to discuss and approve this proposal, not begin implementation.
+- Check disabled toggle, missing prices, archived products, cross-user access, and stale sessions.
+- Check search edge cases, empty results, malformed pages, mobile layouts, accessibility.
+- Test a representative 1,000+ record database and image bandwidth, not just in-memory fixtures.
+- Verify business content, tax display, image rights, contacts, and privacy text.
+- Select commercial-eligible hosting, configure domain/email, verify quotas and backup restore.
+- Remove demo data and noindex only after production approval.
+
+## 6. Later PC builder
+- Structured, staff-maintainable manufacturer-backed compatibility data.
+- CPU socket/chipset/BIOS; RAM generation/capacity; case/form factor/clearance.
+- GPU dimensions/connectors; PSU headroom; storage slots/lane sharing; cooler support.
+- Compatible/incompatible/unknown states, explanations, and change revalidation.
+- Dealer-only eligible totals; no public price leaks via totals or shared builds.
+- Enquiry summary only: no checkout, payments, or delivery.
 
 No phase should add checkout or delivery unless separately requested and planned.
 
