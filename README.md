@@ -1,34 +1,38 @@
 # Mars Computers
 
-Initial Next.js / TypeScript / Tailwind scaffold for a dealer-oriented parts catalogue.
+Next.js / TypeScript / Tailwind development preview for a dealer-oriented parts catalogue.
 
 ## Current status
 
 Implemented in source:
-- Responsive light retail homepage, twelve parts/peripheral categories, and original CSS component illustrations.
+- Light retail homepage, controlled responsive navigation, and twelve parts/peripheral categories with attributed representative photos (not exact demo-model images).
 - Monitors, keyboards, mice, and headsets included; no checkout.
 - GST treatment labelled pending confirmation.
-- Public Supabase configuration and browser-client foundation; not yet connected to catalogue queries.
+- Public-only Supabase catalogue query code, with demo mode active by default; hosted integration remains unverified.
 - Server-rendered search, category filtering, and pagination over 1,200 synthetic demo products.
-- Product details, missing-product handling, and a dealer-access information page.
+- Product details, related products, empty/missing-product handling, and a dealer-access page.
+- Basic server-side dealer login/logout, session refresh, and protected account status, disabled by default via `DEALER_AUTH_ENABLED`.
+- 14 passing unit tests and 28 passing Edge browser tests, including axe scans, catalogue pagination/edge cases, and disabled-authentication boundaries.
 - Public product types with no price fields.
 - Initial Supabase migration separating products, prices, dealer profiles, staff, and pricing controls.
 - Default noindex metadata to keep demo content out of search engines.
 
 Not implemented:
 - Verified live database integration or image uploads. Public Supabase query code is implemented, but the hosted schema and policies still need verification.
-- Dealer login, invitation acceptance, recovery, or session handling.
+- Invitation acceptance, password recovery, and verified live authentication. Keep authentication disabled until schema, RLS, and Auth settings (including disabled public signup) are verified.
 - Staff admin panel, bulk imports, or dealer provisioning.
-- Applied/tested RLS policies, production email, or deployment. Six catalogue/data-mapping unit tests are implemented and passing.
+- Applied/tested hosted RLS policies, production email, or deployment. Rollback-only SQL security tests are authored but not executed.
 - PC builder (later phase), payments, checkout, or delivery.
 
-Node.js, npm, and Git are installed. The terminal initially retained its old PATH; commands used the installations under C:\Program Files. Dependencies and package-lock.json are installed. TypeScript and the production build passed; lint's one configuration warning was fixed and requires the final rerun. Browser checks and SQL/RLS tests have not run. The initial raw Supabase API probe returned HTTP 401, but a subsequent read-only supabase-js request reached PostgREST and returned HTTP 404 / PGRST205 because public.categories is absent from the schema cache. The supplied public settings work for that client request; review and apply the database migration before catalogue integration. No database changes were made. Both requested Supabase packages are installed, and lint and TypeScript checks pass.
+Latest validation: lint, TypeScript, 14 unit tests, and all 28 Edge browser tests passed. The production build passed before the test/documentation-only follow-up. Automated axe scans are not proof of full accessibility conformance. Direct reference-image comparison, actual browser zoom, screen-reader review, physical-device testing, and enabled-authentication rendering remain pending.
 
-The initial local commit is being prepared with the owner's supplied identity. The remote is https://github.com/fullstack-ninja-dev/mars-computers.git. No push is requested or performed.
+The earlier read-only Supabase probe reported PGRST205 because public.categories was missing. No hosted migrations or account provisioning have been performed.
+
+With owner approval, storefront milestone `97e577a` was committed and pushed to `origin/main` at https://github.com/fullstack-ninja-dev/mars-computers.git.
 
 ## Local prerequisites
 
-Install Node.js LTS (Next.js 16 requires Node.js 20.9+; a current LTS is preferred) and Git for Windows using their official installers. Restart VS Code afterward so its terminal inherits the updated PATH.
+Install Node.js 22.12+ (or compatible current LTS) for the installed test dependencies, and Git for Windows using their official installers. Restart VS Code afterward so its terminal inherits the updated PATH.
 
 From this project directory, run `npm install`, then `npm run dev`. Open http://localhost:3000.
 
@@ -47,7 +51,7 @@ The editor refused access to `.env.example` as a security restriction; no templa
 | SUPABASE_SECRET_KEY | Server-only privileged key for explicitly authorised dealer provisioning |
 | NEXT_PUBLIC_SITE_URL | Approved base URL for auth redirect validation |
 
-Create `.env.local` locally when integration begins; it is ignored by Git. The browser-client foundation reads public variables with the owner's supplied public project configuration as a fallback. It is not used by catalogue pages yet. A publishable key is intentionally public, but privileged credentials must never be included in that configuration. Never put a privileged key in a NEXT_PUBLIC_ variable, a browser component, chat, or source control. Public keys are not an authorisation boundary; correctly tested RLS policies are mandatory.
+Create `.env.local` locally when integration begins; it is ignored by Git. The browser-client foundation reads public variables with the owner's supplied public project configuration as a fallback. Live catalogue mode uses a request-scoped server client; catalogue pages do not use the browser client. A publishable key is intentionally public, but privileged credentials must never be included in that configuration. Never put a privileged key in a NEXT_PUBLIC_ variable, a browser component, chat, or source control. Public keys are not an authorisation boundary; correctly tested RLS policies are mandatory.
 
 ## Catalogue data source
 
@@ -55,7 +59,7 @@ Create `.env.local` locally when integration begins; it is ignored by Git. The b
 
 Live mode uses explicit public-field selection, indexed full-text search, and database pagination. It never silently substitutes synthetic products on a database failure. Product prices are not queried. Category navigation currently uses the initial fixed category list.
 
-Run `npm run test` for the six catalogue/data-mapping unit tests. Tests, lint, TypeScript, and production build passed for this milestone. These checks do not verify hosted RLS or complete authentication.
+Run `npm run test` for the 14 catalogue and login-action unit tests. Run `npm run build` then `npm run test:browser` for browser regressions; the configuration requires Microsoft Edge. Tests, lint, TypeScript, and production build passed for this milestone. These checks do not verify hosted RLS or complete authentication.
 
 See `supabase/README.md` for migration order and live-mode setup. Neither migration has been applied by the assistant.
 

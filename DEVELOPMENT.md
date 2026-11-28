@@ -2,6 +2,14 @@
 
 Status: Implementation underway with Next.js and the approved Supabase-only backend. Public demo catalogue is implemented; UI-first retail redesign is underway before authentication and staff administration.
 
+## Catalogue regression milestone — latest
+
+- Owner-approved storefront commit `97e577a` pushed to `origin/main`.
+- Added five Playwright tests covering filtered pagination and preserved search/category parameters; search-preserving category navigation and empty-state reset; malformed/clamped page parameters; disabled-auth account redirects and credential-form absence; demo price placeholders, inert enquiries, related categories, and noindex metadata.
+- Fixed a test timing race by waiting for client-side navigation and updated card content, rather than reading the URL immediately after clicking.
+- Validation: lint, TypeScript, 14 unit tests, and all 28 Edge browser tests passed. Production build passed before this test/documentation-only follow-up.
+- No hosted database changes, account provisioning, or invitations. Authentication stays disabled. Live RLS/security verification and manual visual/device/zoom/screen-reader acceptance remain pending.
+
 ## Accessibility and touch validation — latest
 
 - Added `@axe-core/playwright` and `tests/browser/accessibility.spec.ts` for automated WCAG 2 A/AA and WCAG 2.1 AA scans at 390px and 1280px. Scans cover six public routes, a real product specification table, and open navigation/search states.

@@ -2,6 +2,14 @@
 
 Status: Implementation underway with Next.js and the approved Supabase-only backend. Public demo catalogue is implemented; UI-first retail redesign is underway before authentication and staff administration.
 
+## Catalogue regression milestone — latest
+
+- Owner authorised commit/push; storefront milestone `97e577a` was pushed to `origin/main`.
+- Added five browser regressions for filtered pagination, search-preserving category links and empty-state reset, malformed/clamped page parameters, disabled-auth account redirect and credential-form absence, and demo product placeholders/disabled enquiries/related products/noindex metadata.
+- Lint, TypeScript, 14 unit tests, and all 28 Edge browser tests passed. The existing production build passed before this test/documentation-only follow-up.
+- These preview checks do not prove live price secrecy or hosted RLS. Authentication remains disabled; no hosted migrations, provisioning, or invitations performed.
+- Next UI acceptance work: direct comparison with the seven reference screenshots, actual browser zoom, manual screen-reader review, and physical-device testing. Live backend work requires reviewed schema/RLS/Auth verification first.
+
 ## Accessibility and touch validation
 
 - Added automated axe WCAG-tagged scans at 390px and 1280px for six public routes and open navigation/search states, plus touch-emulated mobile category navigation and search tests.
