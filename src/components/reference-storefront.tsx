@@ -2,16 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Cpu, FileText, LockKeyhole, MessageCircle } from "lucide-react";
 import { ComponentArt } from "@/components/component-art";
 import { FeaturedCollection } from "@/components/featured-collection";
-import type { PublicProduct } from "@/lib/catalogue";
-
-const tiles = [
-  ["Processors", "Processor"],
-  ["Motherboards", "Motherboard"],
-  ["Memory", "RAM"],
-  ["Graphics cards", "Graphics Card"],
-  ["Storage", "Storage"],
-  ["Power supplies", "Power Supply"],
-] as const;
+import { categories, type PublicProduct } from "@/lib/catalogue";
 
 export function ReferenceStorefront({ products, isDemo }: { products: PublicProduct[]; isDemo: boolean }) {
   return (
@@ -68,11 +59,11 @@ export function ReferenceStorefront({ products, isDemo }: { products: PublicProd
       </div>
 
       <section className="reference-categories reference-container" aria-labelledby="category-heading">
-        <h2 id="category-heading" className="reference-heading">Shop by Category</h2>
+        <h2 id="category-heading" className="reference-heading">Browse by Category</h2>
         <div className="reference-category-grid">
-          {tiles.map(([category, title]) =>
+          {categories.map(category =>
             <Link key={category} href={`/catalogue?category=${encodeURIComponent(category)}`}>
-              <div className="category-picture"><ComponentArt category={category} /></div><span>{title}</span>
+              <div className="category-picture" aria-hidden="true"><ComponentArt category={category} /></div><span>{category}</span>
             </Link>
           )}
         </div>

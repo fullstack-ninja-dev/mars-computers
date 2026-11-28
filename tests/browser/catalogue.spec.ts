@@ -1,4 +1,49 @@
 import { expect, test } from "@playwright/test";
+import { categories } from "../../src/lib/catalogue";
+
+test("homepage exposes every category with catalogue-consistent links", async ({ page }) => {
+  await page.goto("/");
+  const section = page.getByRole("region", { name: "Browse by Category", exact: true });
+  await expect(section.getByRole("link")).toHaveCount(categories.length);
+  for (const category of categories) {
+    const link = section.getByRole("link", { name: category, exact: true });
+    await expect(link).toBeVisible();
+    expect(new URL(await link.getAttribute("href") ?? "", page.url()).searchParams.get("category")).toBe(category);
+    const bounds = await link.boundingBox();
+    expect(bounds?.width).toBeGreaterThanOrEqual(44);
+    expect(bounds?.height).toBeGreaterThanOrEqual(44);
+  }
+  await section.getByRole("link", { name: "Headsets", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Headsets", exact: true })).toBeVisible();
+  await expect(page.locator(".catalogue-results .product-copy .eyebrow")).toHaveText(Array(24).fill("Headsets"));
+});
+
+test("mobile category selector preserves search and allows reset", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/catalogue?q=Orbit");
+  await page.getByLabel("Category", { exact: true }).selectOption("Headsets");
+  await page.locator(".filters").getByRole("button", { name: "Search", exact: true }).click();
+  expect(new URL(page.url()).searchParams.get("q")).toBe("Orbit");
+  expect(new URL(page.url()).searchParams.get("category")).toBe("Headsets");
+  await expect(page.getByRole("heading", { name: "No matching parts" })).toBeVisible();
+  await page.getByRole("link", { name: "Reset filters", exact: true }).click();
+  await expect(page.locator(".catalogue-results .product-card")).toHaveCount(24);
+});
+
+test("keyboard focus is distinct on light tiles and dark promotions", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const banner = page.locator(".banner-link");
+  await banner.focus();
+  await expect(banner).toBeFocused();
+  await expect(banner).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+  await expect(banner).toHaveCSS("outline-width", "3px");
+  const category = page.locator(".reference-category-grid > a").first();
+  await category.focus();
+  await expect(category).toBeFocused();
+  await expect(category).toHaveCSS("outline-color", "rgb(0, 102, 204)");
+  await expect(category).toHaveCSS("outline-width", "3px");
+});
 
 test("filtered pagination preserves search and category", async ({ page }) => {
   await page.goto("/catalogue?q=Orbit&category=Processors");

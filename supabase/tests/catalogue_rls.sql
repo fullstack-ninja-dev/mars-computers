@@ -1,5 +1,5 @@
 -- Run as postgres against a disposable Supabase development database.
--- Apply both catalogue migrations first. Configure the runner to stop on errors.
+-- Apply all three catalogue migrations first. Configure the runner to stop on errors.
 -- All fixtures and the assertion helper are rolled back; never run in production.
 begin;
 
@@ -21,7 +21,8 @@ insert into auth.users (id, email) values
 ('10000000-0000-0000-0000-000000000002', 'staff@catalogue-test.invalid'),
 ('10000000-0000-0000-0000-000000000003', 'dealer@catalogue-test.invalid'),
 ('10000000-0000-0000-0000-000000000004', 'unapproved@catalogue-test.invalid'),
-('10000000-0000-0000-0000-000000000005', 'suspended@catalogue-test.invalid');
+('10000000-0000-0000-0000-000000000005', 'suspended@catalogue-test.invalid'),
+('10000000-0000-0000-0000-000000000006', 'nonmember@catalogue-test.invalid');
 
 insert into public.staff_members (user_id, role) values
 ('10000000-0000-0000-0000-000000000001', 'owner'),
@@ -80,6 +81,11 @@ begin
   exception when insufficient_privilege then null;
   end;
   begin
+    perform 1 from public.admin_audit_log;
+    raise exception 'Anonymous audit SELECT unexpectedly succeeded';
+  exception when insufficient_privilege then null;
+  end;
+  begin
     update public.products set name = 'Unauthorized' where sku = 'RLS-TEST-1';
     raise exception 'Anonymous product UPDATE unexpectedly succeeded';
   exception when insufficient_privilege then null;
@@ -89,6 +95,28 @@ $$;
 
 reset role;
 set local role authenticated;
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000006', true);
+-- User-controlled metadata must never confer database membership or approval.
+select set_config('request.jwt.claims',
+  '{"sub":"10000000-0000-0000-0000-000000000006","role":"authenticated","user_metadata":{"role":"owner","approved":true,"active":true}}', true);
+select private.catalogue_test_assert(
+  not private.is_staff() and not private.is_owner() and not private.can_read_dealer_prices(),
+  'forged user metadata does not confer privileges');
+select private.catalogue_test_assert(
+  (select count(*) = 0 from public.product_prices), 'nonmember has no prices');
+select private.catalogue_test_assert(
+  (select count(*) = 0 from public.dealer_profiles), 'nonmember has no dealer profiles');
+do $$
+begin
+  begin
+    insert into public.dealer_profiles (user_id, business_name, approved, active)
+    values (auth.uid(), 'Unauthorized self-registration', true, true);
+    raise exception 'Nonmember dealer self-registration unexpectedly succeeded';
+  exception when insufficient_privilege then null;
+  end;
+end;
+$$;
+select set_config('request.jwt.claims', '{}', true);
 select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000003', true);
 select private.catalogue_test_assert(
   (select count(*) = 1 from public.product_prices
@@ -122,6 +150,22 @@ begin
   update public.store_settings set dealer_prices_enabled = false;
   get diagnostics affected = row_count;
   perform private.catalogue_test_assert(affected = 0, 'dealer cannot change global controls');
+  delete from public.product_prices
+  where product_id = '30000000-0000-0000-0000-000000000001';
+  get diagnostics affected = row_count;
+  perform private.catalogue_test_assert(affected = 0, 'dealer cannot delete prices');
+  delete from public.dealer_profiles where user_id = auth.uid();
+  get diagnostics affected = row_count;
+  perform private.catalogue_test_assert(affected = 0, 'dealer cannot delete their profile');
+  delete from public.products where sku like 'RLS-TEST-%';
+  get diagnostics affected = row_count;
+  perform private.catalogue_test_assert(affected = 0, 'dealer cannot delete products');
+  begin
+    insert into public.categories (slug, name)
+    values ('unauthorized-category', 'Unauthorized category');
+    raise exception 'Dealer category INSERT unexpectedly succeeded';
+  exception when insufficient_privilege then null;
+  end;
   begin
     insert into public.staff_members (user_id, role)
     values ('10000000-0000-0000-0000-000000000003', 'owner');
@@ -147,6 +191,25 @@ select private.catalogue_test_assert(
   (select count(*) = 0 from public.product_prices), 'suspended dealer has no prices');
 
 -- Keep the same dealer identity while changing authoritative database state.
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000003', true);
+reset role;
+update public.product_prices set visibility = 'contact_for_price'
+where product_id = '30000000-0000-0000-0000-000000000001';
+set local role authenticated;
+select private.catalogue_test_assert(
+  (select count(*) = 0 from public.product_prices), 'same session loses hidden product price');
+reset role;
+update public.product_prices set visibility = 'dealer_price'
+where product_id = '30000000-0000-0000-0000-000000000001';
+update public.products set status = 'archived' where sku = 'RLS-TEST-1';
+set local role authenticated;
+select private.catalogue_test_assert(
+  (select count(*) = 0 from public.product_prices), 'same session loses archived product price');
+reset role;
+update public.products set status = 'published' where sku = 'RLS-TEST-1';
+set local role authenticated;
+select private.catalogue_test_assert(
+  (select count(*) = 1 from public.product_prices), 'restored visibility returns eligible price');
 reset role;
 update public.store_settings set dealer_prices_enabled = false where id = true;
 set local role authenticated;
@@ -198,6 +261,122 @@ select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000002
 select private.catalogue_test_assert(
   (select count(*) = 0 from public.product_prices), 'suspended staff lose price access');
 
+do $$
+declare affected integer;
+begin
+  update public.product_prices set amount_paise = 1;
+  get diagnostics affected = row_count;
+  perform private.catalogue_test_assert(affected = 0, 'suspended staff cannot update prices');
+  update public.dealer_profiles set approved = true;
+  get diagnostics affected = row_count;
+  perform private.catalogue_test_assert(affected = 0, 'suspended staff cannot approve dealers');
+  update public.store_settings set dealer_prices_enabled = false;
+  get diagnostics affected = row_count;
+  perform private.catalogue_test_assert(affected = 0, 'suspended staff cannot change controls');
+  begin
+    insert into public.categories (slug, name)
+    values ('suspended-category', 'Suspended category');
+    raise exception 'Suspended staff category INSERT unexpectedly succeeded';
+  exception when insufficient_privilege then null;
+  end;
+end;
+$$;
+
+-- Confirm denied mutations did not change authoritative fixture state.
 reset role;
+select private.catalogue_test_assert(
+  (select amount_paise = 56789 from public.product_prices
+   where product_id = '30000000-0000-0000-0000-000000000001'),
+  'only the authorized staff price update persisted inside the transaction');
+select private.catalogue_test_assert(
+  (select count(*) = 5 from public.products where sku like 'RLS-TEST-%'),
+  'denied product deletes preserved fixtures');
+select private.catalogue_test_assert(
+  not exists (select 1 from public.dealer_profiles
+    where user_id = '10000000-0000-0000-0000-000000000006'),
+  'denied self-registration did not create a profile');
+select private.catalogue_test_assert(
+  (select not approved from public.dealer_profiles
+   where user_id = '10000000-0000-0000-0000-000000000003'),
+  'suspended staff did not restore dealer approval');
+-- Audit records contain field names only and reflect the initiating identity.
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000001', true);
+set local role authenticated;
+do $$
+declare
+  original_version timestamptz;
+  next_version timestamptz;
+  affected integer;
+begin
+  select updated_at into original_version from public.products where sku = 'RLS-TEST-1';
+  update public.products set availability = 'limited_stock'
+    where sku = 'RLS-TEST-1' and updated_at = original_version;
+  get diagnostics affected = row_count;
+  perform private.catalogue_test_assert(affected = 1, 'current version permits owner edit');
+  select updated_at into next_version from public.products where sku = 'RLS-TEST-1';
+  perform private.catalogue_test_assert(next_version > original_version,
+    'row version advances within the same transaction');
+  update public.products set availability = 'out_of_stock'
+    where sku = 'RLS-TEST-1' and updated_at = original_version;
+  get diagnostics affected = row_count;
+  perform private.catalogue_test_assert(affected = 0, 'stale version cannot overwrite owner edit');
+  update public.products set availability = 'limited_stock'
+    where sku = 'RLS-TEST-1' and updated_at = next_version;
+  perform private.catalogue_test_assert(
+    (select updated_at > next_version from public.products where sku = 'RLS-TEST-1'),
+    'even no-op updates advance the version');
+end;
+$$;
+select private.catalogue_test_assert(
+  exists (select 1 from public.admin_audit_log
+    where product_id = '30000000-0000-0000-0000-000000000001'
+      and actor_id = auth.uid() and action = 'update'
+      and changed_fields = array['availability']),
+  'owner sees field-name-only audit record with authoritative actor');
+do $$
+begin
+  begin
+    insert into public.admin_audit_log (actor_id, product_id, action, changed_fields)
+    values (auth.uid(), '30000000-0000-0000-0000-000000000001', 'update', array['forged']);
+    raise exception 'Owner audit INSERT unexpectedly succeeded';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    delete from public.admin_audit_log;
+    raise exception 'Owner audit DELETE unexpectedly succeeded';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    update public.admin_audit_log set changed_fields = array['forged'];
+    raise exception 'Owner audit UPDATE unexpectedly succeeded';
+  exception when insufficient_privilege then null;
+  end;
+end;
+$$;
+
+-- Reactivate staff solely to test the non-owner audit read boundary.
+reset role;
+update public.staff_members set active = true
+where user_id = '10000000-0000-0000-0000-000000000002';
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000002', true);
+select private.catalogue_test_assert(
+  (select count(*) = 0 from public.admin_audit_log), 'active non-owner staff cannot read audits');
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000003', true);
+select private.catalogue_test_assert(
+  (select count(*) = 0 from public.admin_audit_log), 'dealer cannot read audits');
+
+-- Exercise retention using synthetic audit records; everything remains rollback-only.
+reset role;
+insert into public.admin_audit_log (action, changed_fields, created_at)
+values ('insert', array['record'], now() - interval '91 days');
+insert into public.admin_audit_log (action, changed_fields)
+select 'insert', array['record'] from generate_series(1, 10001);
+update public.products set availability = 'enquire' where sku = 'RLS-TEST-1';
+select private.catalogue_test_assert(
+  (select count(*) <= 10000 from public.admin_audit_log), 'audit retention caps rows after changes');
+select private.catalogue_test_assert(
+  not exists (select 1 from public.admin_audit_log where created_at < now() - interval '90 days'),
+  'audit retention removes expired records after changes');
 rollback;
 -- A successful run reaches ROLLBACK without any assertion or permission errors.

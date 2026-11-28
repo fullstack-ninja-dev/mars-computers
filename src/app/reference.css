@@ -45,7 +45,11 @@ html { scroll-padding-top: 150px; }
 .reference-heading { text-align: center; font-size: 30px; font-weight: 400; margin: 0 0 48px; }
 .reference-categories { padding-block: 65px; }
 .reference-category-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px; }
-.reference-category-grid > a { text-align: center; font-size: 15px; }
+.reference-category-grid > a { display: flex; flex-direction: column; align-items: center; justify-content: start; padding: 8px; border-radius: 4px; text-align: center; font-size: 15px; }
+.reference-category-grid > a > span { display: grid; place-items: center; min-height: 44px; }
+/* Keep keyboard focus distinct from the charcoal retail accent. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: #0066cc; }
+.reference-banner a:focus-visible, .showcase-wide:focus-visible { outline-color: #ffffff; }
 .category-picture { aspect-ratio: 1; max-width: 180px; border-radius: 50%; background: #eeeff1; margin: auto auto 20px; display: grid; place-items: center; padding: 14px; }
 .category-picture .component-art { height: auto; max-height: 100%; aspect-ratio: 4 / 3; }
 .reference-category-grid > a:hover { text-decoration: underline; }

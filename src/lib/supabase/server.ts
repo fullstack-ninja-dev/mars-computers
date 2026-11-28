@@ -12,6 +12,9 @@ export async function createSupabaseServerClient({ writableCookies = false }: { 
     supabaseConfig.url,
     supabaseConfig.publishableKey,
     {
+      global: {
+        fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
+      },
       cookies: {
         getAll() {
           return cookieStore.getAll();

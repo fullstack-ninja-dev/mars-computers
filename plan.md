@@ -1,7 +1,7 @@
 # Mars Computers — Website Plan
 
 
-Status: Public demo storefront and responsive navigation are implemented and automated checks pass. Basic dealer authentication is implemented but disabled pending live Supabase security verification. Staff administration and production launch remain pending.
+Status: Public demo storefront implementation and the latest automated UI refinement pass are complete, including all twelve homepage categories and improved keyboard focus. Manual visual/accessibility acceptance remains pending. Dealer login, invitation/password setup, recovery, private account price lookup, and initial staff catalogue/status editing are implemented but disabled pending live Supabase security and email verification. Full administration and production launch remain pending.
 
 ## Progress checklist — current source of truth
 
@@ -12,7 +12,8 @@ Checked items mean the stated implementation or validation is complete, not that
 - [x] Approve Next.js + TypeScript + Supabase-only architecture and light retail design.
 - [x] Confirm twelve component/peripheral categories, private dealer pricing, and no-checkout scope.
 - [x] Set up application, dependencies, Git repository, and development tools.
-- [x] Implement homepage with promotional sections, category tiles, product previews, brands section, and footer.
+- [x] Implement homepage with promotional sections, all twelve category tiles, product previews, brands section, and footer.
+- [x] Refine category click areas and keyboard focus on light and dark promotional surfaces.
 - [x] Implement controlled navigation with mutually exclusive panels, aligned desktop dropdowns, mobile accordions, search focus, and dismissal interactions.
 - [x] Implement 1,200 clearly labelled synthetic demo products with server-rendered search, category filters, and pagination.
 - [x] Implement product details, specification tables, availability labels, breadcrumbs, and same-category related products.
@@ -22,26 +23,31 @@ Checked items mean the stated implementation or validation is complete, not that
 - [x] Implement public-field-only Supabase query code and explicit demo/live modes; live integration is not verified.
 - [x] Author foundation/search migrations and rollback-only SQL RLS tests; these have not been applied/executed against the hosted project.
 - [x] Implement basic server-side dealer login/logout, session refresh, and protected account-status page, disabled by default.
-- [x] Pass lint, TypeScript, 14 unit tests, and production build.
-- [x] Pass all 28 Edge browser tests, including navigation, viewport bounds at eight widths, catalogue flows, disabled-auth boundaries, axe scans, and touch emulation.
-- [x] Add separate UI review tooling, generate 18 desktop/mobile captures, and document manual acceptance procedures; visual approval remains pending.
+- [x] Pass latest lint, TypeScript, 112 application tests, and production build; seven mocked security-probe tests also passed in the preceding validation run.
+- [x] Pass all 40 Edge browser tests, including navigation, viewport bounds at eight widths, catalogue flows, all-category homepage links, mobile filtering, keyboard focus, disabled-auth boundaries, axe scans, and touch emulation.
+- [x] Add separate UI review tooling, refresh all 18 desktop/mobile captures after UI refinements, and document manual acceptance procedures; visual approval remains pending.
+- [x] Add 15 mocked dealer account server-rendering tests; these do not validate live authentication, RLS, or browser interactions.
 - [x] Commit and push storefront milestone `97e577a` and regression milestone `bc4fa08` to `origin/main`.
 
 ### Remaining — UI acceptance
 
 - [ ] Direct visual comparison against all seven Vedant reference screenshots and owner design approval.
 - [ ] Actual 200% browser zoom, manual screen-reader review, and physical-device testing.
-- [ ] Enabled-authentication account-page rendering and interaction tests.
+- [ ] Enabled-authentication account-page browser rendering and interaction tests; mocked server-rendering coverage is complete, but live/backend verification is still required.
 
 ### Remaining — backend and administration
 
 - [ ] Review/apply hosted migrations and verify live catalogue queries and database pagination.
 - [ ] Execute SQL RLS and direct API tests for anonymous/dealer/staff/owner access, isolation, revoked accounts, and visibility toggles.
 - [ ] Verify Supabase Auth configuration, including disabled public signup, before enabling authentication.
-- [ ] Implement invitation acceptance/password setup, password recovery, and production SMTP.
-- [ ] Connect protected dealer-price retrieval/display without public or shared-cache disclosure.
+- [x] Implement gated invitation/password setup and recovery actions/forms with local action tests.
+- [ ] Verify live invitation/recovery templates, delivery, abuse controls, session revocation, and production SMTP.
+- [x] Implement separately gated single-product price lookup on the private account page, leaving public catalogue queries unchanged.
+- [ ] Verify live dealer-price access and cache/response secrecy before enabling pricing.
 - [ ] Build protected staff admin for catalogue, stock, prices, visibility, dealer provisioning/approval/suspension, and owner-only staff permissions.
-- [ ] Add image uploads/storage policies, category-specific forms, CSV preview/import/export, bulk updates, and bounded audit records.
+- [x] Implement gated public product-detail editing, stock/publication editing, owner audit viewer, and bounded product audit migration; database verification pending.
+- [x] Implement browser-local stock CSV preview and protected, bounded stock/publication export.
+- [ ] Add image uploads/storage policies, category-specific guided forms, CSV import writes, and bulk updates.
 - [ ] Validate a repeatable 1,000+ record database seed, performance, imports, and non-developer staff workflows.
 
 ### Remaining — business content and launch
@@ -52,6 +58,77 @@ Checked items mean the stated implementation or validation is complete, not that
 - [ ] Select commercial-eligible hosting, domain, email provider, quota monitoring, and backup/restore ownership.
 - [ ] Complete launch acceptance and staff handover; remove demo content/noindex only after approval.
 - [ ] Later phase: implement and validate the compatibility-aware PC builder separately.
+
+## Next actions — current priority
+
+1. Compare the refreshed desktop/mobile captures against all seven owner reference screenshots and obtain owner design approval; record differences in `docs/ui-acceptance.md`.
+2. Complete actual 200% browser zoom, manual screen-reader review, and physical-device checks. Automated axe, touch emulation, and narrow-viewport reflow do not replace these checks.
+3. With explicit approval for a disposable verification database, review/apply migrations and execute SQL/direct API security tests; verify Auth and email configuration before enabling protected features.
+4. Run enabled dealer/staff browser acceptance after backend verification, then complete the remaining administration workflows and launch requirements.
+
+Keep demo/noindex safeguards and all protected feature gates disabled until their respective acceptance requirements pass. The refreshed review evidence is available through `npx playwright show-report playwright-report/ui-review`. No commit or push is included in this plan update.
+
+## Public UI completion pass — latest
+
+- Expanded homepage category discovery from six tiles to all twelve confirmed categories using the shared catalogue list; changed the heading to “Browse by Category” to match the no-checkout scope.
+- Enlarged category tile click areas and marked redundant category artwork decorative. Added distinct blue keyboard focus on light surfaces and white focus on dark promotional panels.
+- Added browser regressions for all twelve category destinations and target sizes, mobile category filtering/search preservation/reset, and focus styling on light/dark surfaces.
+- Validation passed: lint, TypeScript, 112 application tests, production build, all 40 browser tests (including axe scans, touch emulation, and eight responsive widths), all 18 refreshed desktop/mobile review captures, and diff whitespace checks.
+- Direct visual comparison against the seven reference images, owner design approval, actual 200% browser zoom, manual screen-reader review, physical-device testing, and enabled-account browser interaction remain pending. Capture success is not visual acceptance; narrow-viewport reflow is not actual browser zoom.
+- Authentication, private pricing, administration, and staff writes remain disabled by default. No hosted changes, provisioning, email sends, commits, or pushes performed.
+
+## Dealer account rendering coverage — latest
+
+- Added 15 mocked server-page rendering tests in `src/app/dealer/account/page.test.tsx` covering disabled authentication, missing/unverified sessions, current-user profile query scoping, approval/suspension states, profile errors, independent pricing/catalogue gates, formatted prices, contact-for-price fallback, escaped account fields, and logout messaging.
+- Test environment overrides are restored after each case. These tests do not contact Supabase or validate hosted RLS, session revocation, or browser interaction.
+- Validation passed: lint, TypeScript, 112 application tests, seven mocked security-probe tests, production build, and diff whitespace checks. Browser tests were not rerun for this test-only change.
+- Enabled-authentication browser rendering/interaction, manual UI acceptance, and live backend verification remain pending. Authentication, private pricing, administration, and staff writes remain disabled by default. No hosted changes, provisioning, email sends, commits, or pushes performed.
+
+## Draft creation and write-boundary review — latest
+
+- Added protected draft-product creation with validated public fields, unique SKU/slug requirements, category selection, explicit confirmation, and forced draft/enquire/non-featured defaults. Submitted price and publication fields cannot expand the action payload; existing products are never upserted.
+- Added focused product-schema tests and mocked server-page tests for owner auditing, draft creation, and public-detail editing. These exercise local rendering and authorization branches, not hosted permissions or enabled browser interaction.
+- Styled textareas, keyboard focus, disabled controls, and confirmation checkboxes; corrected the browser SKU pattern.
+- Strengthened the locally authored third migration so update timestamps strictly advance, including within one transaction. Added rollback-only stale-edit regression coverage. This migration and SQL suite remain unexecuted; local npm tests do not validate PostgreSQL behavior.
+- Added staff workflow documentation in `docs/staff-catalogue-workflow.md`.
+- Latest validation passed: lint, TypeScript, 97 application tests, seven mocked security-probe tests, production build, all 37 browser tests, and diff whitespace checks. Browser administration coverage tests disabled boundaries; enabled staff browser usability remains pending.
+- Authentication, private pricing, administration, and staff writes remain disabled by default. No hosted changes, provisioning, email sends, commits, or pushes performed.
+
+## Public product editor, audit viewer, and CSV milestone — historical milestone
+
+- Added protected public-detail editing for name, brand, model, description, and bounded string specifications. Submitted private fields are excluded; confirmation and atomic last-seen timestamp checks prevent silent overwrites.
+- Added owner-only audit viewer (latest 100 records) and authored rollback-only audit tests for role isolation, tamper denial, actor attribution, and retention. SQL remains unexecuted.
+- Added browser-local CSV preview (1 MB / 2,000 rows), duplicate and formula-like SKU rejection, and protected stock/publication CSV export with 500-row reads, exact-count completeness checks, and no private prices. Export is not a transactional snapshot; bulk import writes remain unimplemented.
+- Added `docs/stock-csv-workflow.md` and updated live verification/email instructions.
+- Restored an accidentally overwritten pricing helper and verified the restored implementation with TypeScript, unit tests, and production build.
+- Validation passed: lint, TypeScript, 71 application tests, seven mocked probe tests, production build, and the full 35-test browser suite. Subsequently all eight updated authentication-boundary tests passed, including the new disabled product-editor route. The expanded 36-test full browser suite has not yet been rerun.
+- Authentication, pricing, administration, and writes remain disabled by default. No hosted changes, emails, accounts, commits, or pushes performed.
+
+## Gated authentication, pricing, and staff implementation — historical milestone
+
+- Added invitation/recovery token-based password setup (POST verification only), generic recovery requests, configured fixed origins, and email-template/live acceptance instructions in `docs/dealer-email-flows.md`.
+- Added request-scoped, single-product dealer price lookup on the private account page only, with current dealer-status checks, RLS-based visibility, exact INR formatting, and a separate `DEALER_PRICES_ENABLED` gate. Public catalogue HTML/metadata remain price-free.
+- Added staff-role verification and bounded staff catalogue pagination behind `STAFF_ADMIN_ENABLED`. Extended private/no-store, no-referrer, and noindex headers to dealer/admin routes.
+- Added confirmed stock/publication editing behind `STAFF_WRITES_ENABLED`, atomic timestamp conflict detection, and migration `202611270003_product_audit.sql` for field-name-only, owner-readable product audit records capped at 10,000 and pruned to 90 days during product changes.
+- Writes require the audit migration and live security verification before enablement. All feature flags remain disabled by default. No migrations, emails, account provisioning, or hosted writes performed.
+- Historical validation before stock-edit changes: lint, TypeScript, 43 application tests, seven probe tests, production build, and 32 browser tests. Latest local results are recorded above; live/SQL tests and enabled-auth browser rendering remain pending.
+- Still pending: full product forms, private price management/global visibility controls, dealer/staff provisioning, uploads/storage, CSV/bulk workflows, granular permissions, live SMTP/Auth checks, and staff handover.
+
+## RLS regression expansion — latest
+
+- Expanded rollback-only SQL coverage for authenticated users without membership, forged user metadata, denied self-registration, dealer inserts/deletes, same-session per-product visibility/archive changes, suspended staff writes, and authoritative-state checks after denied mutations.
+- Validation passed: diff whitespace check, seven mocked probe tests, lint, TypeScript, 14 application unit tests, and production build. Browser tests were not rerun; these checks do not execute or validate SQL policies.
+- `psql`, Docker, and Supabase CLI were not found on PATH. SQL execution remains pending against an explicitly approved disposable Supabase database; no tools requiring administrative privileges were installed.
+- Authentication remains disabled. No hosted migrations, data/account changes, commits, or pushes performed.
+
+## Backend verification preparation — latest
+
+- Added `scripts/verify-anonymous-access.mjs`, a GET-only anonymous REST smoke probe using explicitly supplied public project configuration. It rejects privileged keys, checks unpublished-product visibility and protected-table access, and withholds response contents from logs.
+- Added seven mocked probe tests and npm commands `test:security-probe` and `verify:anonymous`. These tests validate tooling only, not hosted RLS; empty tables do not prove access isolation.
+- Added `docs/backend-verification.md` with disposable-database approval, rollback-only SQL execution, authenticated direct API matrix, same-session revocation, Auth configuration, and enablement gates.
+- Corrected outdated authentication status in `supabase/README.md`. Current schema grants broad management to active staff; granular per-staff permissions remain unimplemented.
+- Validation passed: seven probe tests, lint, TypeScript, and 14 existing unit tests. Production build and browser regressions were not rerun for this initial tooling/documentation change; the production build passed during the subsequent RLS expansion milestone above.
+- Hosted probe, migration application, SQL execution, authenticated REST tests, and Auth configuration verification remain pending. Authentication remains disabled. No hosted data changes, account provisioning, invitations, commits, or pushes performed for this milestone.
 
 ## UI acceptance preparation — latest
 

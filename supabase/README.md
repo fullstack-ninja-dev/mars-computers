@@ -49,7 +49,7 @@ Verify:
 - Suspended accounts lose price access even if their login session still exists.
 - Staff and owner permissions match the intended roles.
 
-The six current unit tests cover catalogue helpers and public product mapping, not RLS, real database pagination, authentication, or security guarantees.
+Local unit tests cover catalogue/authentication helpers and public product mapping, not hosted RLS, real database pagination, or security guarantees. The mocked anonymous-probe tests likewise validate tooling, not the hosted database.
 
 ## Rollback-only SQL security regression tests
 
@@ -57,10 +57,14 @@ The six current unit tests cover catalogue helpers and public product mapping, n
 
 Use a SQL runner configured to stop on the first error (for psql, enable `ON_ERROR_STOP`). Run the entire file in a single connection. Success means reaching the final `ROLLBACK` without errors; a failed assertion is not a passing test. If a runner stops early, roll back the transaction or close that connection before continuing. Do not run individual sections or commit the fixtures. Do not use production, real dealer identities, or real prices.
 
-Coverage includes anonymous published-product reads and protected-table denial; approved, unapproved, and suspended dealer access; hidden, draft, archived, and missing prices; global visibility; same-session suspension and approval revocation; profile isolation; denied self-approval and role escalation; staff price editing; owner staff suspension; and suspended staff access denial.
+Authored coverage includes anonymous published-product reads and protected-table denial; membership-free users and forged user metadata; approved, unapproved, and suspended dealer access; hidden, draft, archived, and missing prices; global visibility; same-session per-product visibility/archive changes, suspension, and approval revocation; profile isolation; denied self-registration, self-approval, role escalation, inserts, and deletes; staff price editing; owner staff suspension; suspended staff read/write denial; and authoritative-state checks after denied mutations. This coverage remains unexecuted until the SQL suite runs successfully against an approved disposable database.
 
 The SQL suite has been authored but has not been executed against Supabase. It does not replace direct REST tests, authentication/session tests, storage tests, browser checks, or public-cache/metadata inspection. Never infer hosted security from unit tests or SQL review alone.
 
-## Next milestone
+## Backend verification tooling and next milestone
 
-Dealer login, session refresh, invitation acceptance, account approval views, staff administration, storage policies, and database security integration tests remain unimplemented. The server client's cookie writer is intentionally a no-op for the current public-read milestone; it is not a complete Auth implementation.
+See `../docs/backend-verification.md` for the staged database, REST, Auth, and enablement checklist. Run `npm run test:security-probe` for mocked local probe tests. With the project URL and public key set in the invoking process, `npm run verify:anonymous` performs read-only anonymous REST checks. It does not load environment files automatically, seed data, apply migrations, or prove RLS on empty tables.
+
+Basic dealer login/logout, proxy session refresh, and the minimal protected account-status page are implemented but disabled by default. The request-scoped server client allows cookie writes only when explicitly used from Server Actions; proxy refresh handles cookies before Server Component rendering.
+
+Hosted migrations, SQL/RLS execution, authenticated direct API tests, and Auth configuration review remain pending. Invitation acceptance/password setup, recovery, private-price retrieval, staff administration, and storage policies remain unimplemented. Keep authentication disabled until the verification gate passes.

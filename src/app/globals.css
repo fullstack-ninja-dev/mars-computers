@@ -4,7 +4,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
 a { color: inherit; text-decoration: none; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 .product-photo { object-fit: contain; object-position: center; }
 .photo-pending { display: grid; place-items: center; color: var(--muted); font-size: .8rem; }
 .product-art .demo-label { max-width: calc(100% - 1.2rem); padding: 2px 5px; background: #ffffffee; color: #414141; z-index: 1; }
@@ -14,7 +14,7 @@ button, input, select { font: inherit; }
 @media (max-width: 480px) {
   .reference-benefits .lucide { width: 24px; height: 24px; }
 }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 h1, h2, h3, p { margin-top: 0; }
 h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; margin-bottom: 1rem; }
 .skip-link { position: absolute; left: 1rem; top: -8rem; padding: 1rem; background: var(--accent); color: #ffffff; z-index: 50; }
@@ -74,7 +74,11 @@ p .text-link { text-decoration: underline; text-underline-offset: .2em; }
 .filters { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; margin: 2rem 0; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .filters > div { flex: 1; min-width: 180px; }
 label { display: block; margin-bottom: .5rem; font-size: .85rem; }
-input, select { width: 100%; background: #ffffff; color: var(--text); border: 1px solid #9caac0; border-radius: 4px; padding: .8rem; }
+input, select, textarea { width: 100%; max-width: 100%; background: #ffffff; color: var(--text); border: 1px solid #9caac0; border-radius: 4px; padding: .8rem; }
+textarea { display: block; resize: vertical; min-height: 8rem; }
+.auth-form input[type="checkbox"] { width: 1.2rem; height: 1.2rem; padding: 0; margin-right: .5rem; vertical-align: middle; }
+.auth-form input:disabled, .auth-form select:disabled, .auth-form textarea:disabled { background: #f2f2f2; color: #626262; }
+.auth-form { overflow-wrap: anywhere; }
 .pagination { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2rem; }
 .notice { padding: 2rem; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; margin-top: 1.5rem; }
 .narrow { max-width: 800px; }
