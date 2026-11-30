@@ -8,12 +8,12 @@ export function StockPreview() {
   const [reading, setReading] = useState(false);
   return (
     <div className="notice auth-form">
-      <form onSubmit={async event => {
+      <form aria-busy={reading} onSubmit={async event => {
         event.preventDefault();
         const form = event.currentTarget;
-        const file = new FormData(form).get("csv");
+        const file = form.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
         setPreview(null);
-        if (!(file instanceof File) || !file.size) {
+        if (!file || !file.size) {
           setPreview({ rows: [], errors: ["Choose a non-empty CSV file."] });
           return;
         }
@@ -31,7 +31,7 @@ export function StockPreview() {
         }
       }}>
         <label htmlFor="stock-csv">Stock/publication CSV</label>
-        <input id="stock-csv" name="csv" type="file" accept=".csv,text/csv" required disabled={reading} />
+        <input id="stock-csv" name="csv" type="file" accept=".csv,text/csv" required disabled={reading} onChange={() => setPreview(null)} />
         <button className="button" type="submit" disabled={reading}>{reading ? "Reading file…" : "Preview locally"}</button>
       </form>
       {preview && <div>

@@ -12,6 +12,10 @@ const routes = [
   { name: "empty-search", path: "/catalogue?q=doesnotexist" },
   { name: "missing-product", path: "/products/nonexistent" },
   { name: "disabled-login", path: "/dealer/login" },
+  { name: "about", path: "/about" },
+  { name: "visit", path: "/visit" },
+  { name: "contact", path: "/contact" },
+  { name: "privacy", path: "/privacy" },
 ];
 
 async function capture(page: Page, testInfo: TestInfo, name: string) {

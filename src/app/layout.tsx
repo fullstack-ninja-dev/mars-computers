@@ -30,7 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <footer className="reference-footer">
           <div className="reference-container reference-footer-grid">
             <div className="footer-store"><strong className="footer-wordmark">MARS<span>COMPUTERS</span></strong><p>Computer components & peripherals.</p><p className="muted">Store address, phone, WhatsApp and opening hours are pending verification.</p><span className="contact-pending">Contact details coming soon</span></div>
-            <div><h2>Information</h2><Link href="/catalogue">Product catalogue</Link><Link href="/dealer/login">Dealer access</Link><Link href="/image-credits">Product photo credits</Link><p>GST treatment pending confirmation.</p><p>Business information will be added before launch.</p></div>
+            <div><h2>Information</h2><Link href="/about">About Mars Computers</Link><Link href="/visit">Visit the store</Link><Link href="/contact">Contact information</Link><Link href="/privacy">Draft privacy notice</Link><Link href="/catalogue">Product catalogue</Link><Link href="/dealer/login">Dealer access</Link><Link href="/image-credits">Product photo credits</Link><p>GST treatment pending confirmation.</p><p>Business information will be added before launch.</p></div>
             <div><h2>Categories</h2>{categories.slice(0, 6).map(category => <Link key={category} href={`/catalogue?category=${encodeURIComponent(category)}`}>{category}</Link>)}</div>
             <div><h2>Other Links</h2><Link href="/">Home</Link><Link href="/#brands-heading">Brands</Link><Link href="/catalogue?category=Monitors">Monitors</Link><Link href="/catalogue?category=Keyboards">Peripherals</Link><p>PC builder planned for a later phase.</p></div>
           </div>

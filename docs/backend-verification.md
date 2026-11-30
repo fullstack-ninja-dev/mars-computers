@@ -33,6 +33,14 @@ Empty tables can make permissive policies look secure. This smoke check cannot p
 
 `npm run test:security-probe` tests the probe locally using mocked responses. It does not contact Supabase.
 
+### Read-only catalogue pagination probe
+
+After approval and migration application, populate a disposable project with 101–2,000 published synthetic products. With the same public configuration in the invoking process, run `npm run verify:pagination`. It does not load environment files automatically.
+
+The probe makes anonymous GET requests selecting only product IDs and publication status, ordered by ID in pages of 100. It requires exact Content-Range counts, complete pages, stable counts, strictly increasing unique UUIDs and published-only results. Empty/single-page catalogues and catalogues above the bound fail rather than count as multi-page evidence. Response bodies and identifiers are not logged.
+
+This checks REST offset pagination only, not application search/filter mapping, query performance, role isolation or a transactional snapshot. Stable counts cannot detect every concurrent replacement. Run against stable synthetic fixtures and separately exercise the application's live catalogue/search/filter queries. `npm run test:security-probe` includes six mocked pagination tests; these do not contact Supabase.
+
 ## 4. Controlled authenticated API matrix
 
 Use synthetic accounts and known synthetic rows in the disposable project. Never paste tokens into documentation, terminal command history, screenshots, or issue reports. Use the public key plus each account's real Auth session, not a service-role key or fabricated JWT. Exercise actual REST requests independently of UI:

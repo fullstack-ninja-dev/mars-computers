@@ -1,6 +1,7 @@
 # UI acceptance — review procedure
 
-Status: review tooling prepared; visual approval and manual checks are pending.
+Status: all 26 desktop/mobile review captures refreshed, including the information
+pages and current shared footer; visual approval and manual checks are pending.
 Passing capture tests means evidence was generated, not that the design was accepted.
 `plan.md` remains the project status source of truth.
 
@@ -20,8 +21,14 @@ Reports and attachments are local ignored artefacts, not production assets.
 
 The suite captures full pages at 390 × 844 and 1920 × 951 for homepage, catalogue,
 processor filtering, product detail, empty search, missing product, disabled login,
-open components navigation, and open search. These are normal-zoom browser captures,
-not physical-device or actual browser-zoom evidence.
+about, visit, contact, draft privacy, open components navigation, and open search
+(26 captures total). These are normal-zoom browser captures, not physical-device or
+actual browser-zoom evidence.
+
+Latest refresh: production build and all 26 review-capture tests passed. This refresh
+includes the information-page footer links. The seven reference mappings below have
+not been visually verified; capture generation does not constitute comparison or
+owner approval.
 
 ## Compare all seven owner references
 

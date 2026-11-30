@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getStaffAccess } from "@/lib/staff-access";
 import { createDraftProduct } from "../../actions";
+import { SpecificationEditor } from "@/components/specification-editor";
 
 export const metadata: Metadata = {
   title: "Create draft product",
@@ -41,7 +42,7 @@ export default async function NewProductPage() {
             <div><label htmlFor="new-brand">Brand</label><input id="new-brand" name="brand" maxLength={100} /></div>
             <div><label htmlFor="new-model">Model</label><input id="new-model" name="model" maxLength={100} /></div>
             <div><label htmlFor="new-description">Public description</label><textarea id="new-description" name="description" maxLength={10000} rows={6} /></div>
-            <div><label htmlFor="new-specifications">Specifications (JSON string values)</label><textarea id="new-specifications" name="specifications" defaultValue="{}" maxLength={20000} rows={8} required /></div>
+            <SpecificationEditor />
             <p>Duplicate SKU/slug or missing category prevents creation; existing products are never overwritten.</p>
             <label><input type="checkbox" name="confirmed" value="yes" required /> I confirm these details are suitable for a public catalogue.</label>
             <button className="button" type="submit">Create draft</button>

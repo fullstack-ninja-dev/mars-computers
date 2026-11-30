@@ -92,7 +92,7 @@ export function SiteHeader() {
   return (
     <header className="site-header" ref={root}>
       <div className="site-header-inner">
-        <Link className="site-logo" href="/" aria-label="Mars Computers home">MARS<span>COMPUTERS</span></Link>
+        <Link className="site-logo" href="/" aria-label="Mars Computers home">MARS{" "}<span>COMPUTERS</span></Link>
         <div className="site-header-actions">
           <button type="button" className="site-icon-button"
             aria-label={panel === "search" ? "Close search" : "Open search"}

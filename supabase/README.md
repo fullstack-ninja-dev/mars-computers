@@ -12,8 +12,9 @@ Review and run these SQL files in order in your project's Supabase SQL Editor:
 
 1. `migrations/202611270001_catalogue_foundation.sql`
 2. `migrations/202611270002_catalogue_search.sql`
+3. `migrations/202611270003_product_audit.sql`
 
-The first migration is for a fresh project. Do not rerun it blindly against an existing schema. The second adds the generated full-text search column used by the website.
+The first migration is for a fresh project. Do not rerun it blindly against an existing schema. The second adds the generated full-text search column used by the website. The third adds bounded owner-readable product auditing and strictly advancing update timestamps; review and apply it before testing or enabling staff writes.
 
 Keep the `private` schema out of the exposed API schemas. Do not disable RLS to resolve a failed query.
 
@@ -53,7 +54,7 @@ Local unit tests cover catalogue/authentication helpers and public product mappi
 
 ## Rollback-only SQL security regression tests
 
-`tests/catalogue_rls.sql` exercises the actual grants and RLS policies after both migrations are applied. Run it as the database's trusted `postgres` role against a disposable Supabase development database only. It creates synthetic Auth users, catalogue rows, prices, and an assertion helper within one transaction, then rolls everything back. Fixed fixture IDs intentionally fail on collision instead of overwriting data.
+`tests/catalogue_rls.sql` exercises the actual grants and RLS policies after all three migrations are applied. Run it as the database's trusted `postgres` role against a disposable Supabase development database only. It creates synthetic Auth users, catalogue rows, prices, and an assertion helper within one transaction, then rolls everything back. Fixed fixture IDs intentionally fail on collision instead of overwriting data.
 
 Use a SQL runner configured to stop on the first error (for psql, enable `ON_ERROR_STOP`). Run the entire file in a single connection. Success means reaching the final `ROLLBACK` without errors; a failed assertion is not a passing test. If a runner stops early, roll back the transaction or close that connection before continuing. Do not run individual sections or commit the fixtures. Do not use production, real dealer identities, or real prices.
 
@@ -67,4 +68,6 @@ See `../docs/backend-verification.md` for the staged database, REST, Auth, and e
 
 Basic dealer login/logout, proxy session refresh, and the minimal protected account-status page are implemented but disabled by default. The request-scoped server client allows cookie writes only when explicitly used from Server Actions; proxy refresh handles cookies before Server Component rendering.
 
-Hosted migrations, SQL/RLS execution, authenticated direct API tests, and Auth configuration review remain pending. Invitation acceptance/password setup, recovery, private-price retrieval, staff administration, and storage policies remain unimplemented. Keep authentication disabled until the verification gate passes.
+Hosted migrations, SQL/RLS execution, authenticated direct API tests, and Auth configuration review remain pending. Invitation/password setup, recovery, private account price lookup, and initial staff catalogue workflows are implemented behind disabled gates; implementation is not evidence of hosted security. Full administration and storage policies remain incomplete. Keep authentication and protected-feature gates disabled until their respective verification requirements pass.
+
+Hosted execution requires explicit approval of a disposable target and locally available database/project-administration access. Project-link metadata alone is not permission to modify that project. Never place database passwords, privileged keys, or session tokens in this document or terminal command arguments.

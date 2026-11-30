@@ -6,7 +6,8 @@ Authenticated active staff can access `/admin/import` and `/admin/export` only w
 
 - Preview reads a selected file in the browser. It does not upload files or write database records.
 - Export returns stock/publication fields only, never confidential prices or dealer details.
-- Import writes, SKU matching against the database, and bulk conflict resolution are not implemented.
+- A separate optional read-only comparison sends pasted CSV to the server after explicit confirmation, revalidates it, and matches exact SKUs against current stock/publication data.
+- Import writes and bulk conflict resolution are not implemented.
 
 ## File format
 
@@ -39,8 +40,17 @@ No private-price or account export is provided.
 1. Download the current stock/publication CSV if live administration has been verified and enabled.
 2. Keep an unchanged local copy. Edit only supported fields using the enumerated values.
 3. Preview the edited file locally and correct every error.
-4. No import button exists yet. For now, use separately enabled, confirmed per-product status edits in `/admin`; reload and review if a conflict occurs.
-5. Do not distribute draft catalogue exports publicly or put passwords, dealer details, or prices into these CSV files.
+4. Optionally paste the corrected CSV into **Read-only database comparison** and confirm it may be sent to the server. Review changed, unchanged and missing counts and the first 25 comparison rows. Matching is case-sensitive; missing SKUs are not requests to create products. Editing the input hides previous results until checked again. CSV text and confirmation are retained after checks, including validation failures and interrupted requests; correct the input or retry without repasting it. Controls are disabled while a request is pending. Inputs remain component-local state only, not saved drafts; navigation or reload can discard them.
+5. No import button exists yet. Use separately enabled, confirmed per-product status edits in `/admin`; reload and review if a conflict occurs.
+6. Do not distribute draft catalogue exports publicly or put passwords, dealer details, or prices into these CSV files.
+
+## Read-only comparison safeguards
+
+The server action rechecks current staff access, explicit confirmation, byte/row limits, CSV syntax and duplicates. It reads only SKU, publication and availability through the session-scoped RLS client. Catalogue reads use pages of at most 500 and require exact-count completeness, with a 2,000-product ceiling. Invalid or case-insensitively ambiguous catalogue SKUs, unsupported fields, changed counts and incomplete reads fail without a partial comparison.
+
+The summary covers every valid submitted row; only the first 25 rows and first 100 syntax errors are displayed. Provider diagnostics and submitted CSV are not logged by the action. Private prices and account details are never selected. No database mutation, import authorization, lock or durable preview token is created.
+
+Like export, this comparison is not a transactional snapshot: count checks do not detect every concurrent same-count replacement or stock edit. Recheck before using results as a working reference. A future importer must independently revalidate authorization and stale-row state within its write transaction.
 
 ## Verification still required
 

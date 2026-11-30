@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getStaffAccess } from "@/lib/staff-access";
+import { SpecificationEditor } from "@/components/specification-editor";
 import { updateProductDetails } from "../../actions";
 
 export const metadata: Metadata = {
@@ -44,8 +45,7 @@ export default async function ProductEditPage({ params }: { params: Promise<{ id
           <div><label htmlFor="product-brand">Brand</label><input id="product-brand" name="brand" defaultValue={product.brand} maxLength={100} disabled={!writable} /></div>
           <div><label htmlFor="product-model">Model</label><input id="product-model" name="model" defaultValue={product.model} maxLength={100} disabled={!writable} /></div>
           <div><label htmlFor="product-description">Public description</label><textarea id="product-description" name="description" defaultValue={product.description} maxLength={10000} rows={6} disabled={!writable} /></div>
-          <div><label htmlFor="product-specifications">Specifications (JSON)</label><textarea id="product-specifications" name="specifications" defaultValue={JSON.stringify(product.specifications, null, 2)} maxLength={20000} rows={12} disabled={!writable} /></div>
-          <p className="muted small">Use a JSON object with up to 50 string values. Keys: 1–100 characters; values: up to 1,000 characters. Category-specific guided forms are still pending.</p>
+          <SpecificationEditor initialValue={JSON.stringify(product.specifications, null, 2)} disabled={!writable} />
           {writable && <>
             <label><input type="checkbox" name="confirmed" value="yes" required /> I reviewed these public details and confirm the changes.</label>
             <button className="button" type="submit">Save public details</button>

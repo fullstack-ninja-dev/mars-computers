@@ -20,13 +20,17 @@ Before enabling staff writes:
 
 Creation always starts with `draft` publication, `enquire` availability, and no featured placement. It inserts no price. Duplicate SKU/slug, invalid category, or database errors prevent creation; the workflow never overwrites an existing product.
 
-Category creation, category changes, SKU/slug changes, guided category-specific specification forms, and image uploads are not supported yet.
+Category creation, category changes, SKU/slug changes, and image uploads are not supported yet. Guided specification templates are available for all twelve confirmed categories.
 
 ## Review public details
 
 Use **Review or edit public details** beside a product. These fields become public when published. Never put confidential prices, dealer information, credentials, or internal notes in them.
 
-Specifications currently use JSON with at most 50 string values, 100 characters per key, 1,000 characters per value, and a 20,000-character input limit. Nested objects, arrays, numeric values, and reserved prototype-related keys are rejected. Category-specific guided inputs remain pending.
+Choose a field template matching the product category, then enter verified manufacturer specifications in the labelled guided inputs. Template selection does not change the product category or erase existing/custom values. No defaults are invented, and these public strings do not validate component compatibility.
+
+Advanced JSON remains available for custom keys and deletions. Specifications allow at most 50 string values, 100 characters per key, 1,000 characters per value, and 20,000 JSON characters total. Nested objects, arrays, numeric values, and reserved prototype-related keys are rejected. Invalid existing JSON is preserved and opened for repair instead of silently rewritten. Oversized guided edits announce an error and preserve the previous payload. At 50 entries, new guided keys are disabled while existing keys remain editable.
+
+These controls have local helper, rendering and isolated DOM interaction coverage; enabled staff browser usability and hosted write/security verification remain pending.
 
 The editor does not accept price or membership changes. It does not change category, SKU, or URL slug.
 
@@ -56,4 +60,4 @@ See `stock-csv-workflow.md` for local preview and protected export. No import or
 
 ## Remaining administration work
 
-Private price management/global visibility controls, dealer/staff provisioning, approval and suspension interfaces, granular permissions, image uploads/storage policies, category management, guided forms, transactional bulk import, and non-developer live usability review remain pending.
+Private price management/global visibility controls, dealer/staff provisioning, approval and suspension interfaces, granular permissions, image uploads/storage policies, category management, additional guided-form refinement, transactional bulk import, and non-developer live usability review remain pending.

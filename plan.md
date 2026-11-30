@@ -23,9 +23,9 @@ Checked items mean the stated implementation or validation is complete, not that
 - [x] Implement public-field-only Supabase query code and explicit demo/live modes; live integration is not verified.
 - [x] Author foundation/search migrations and rollback-only SQL RLS tests; these have not been applied/executed against the hosted project.
 - [x] Implement basic server-side dealer login/logout, session refresh, and protected account-status page, disabled by default.
-- [x] Pass latest lint, TypeScript, 112 application tests, and production build; seven mocked security-probe tests also passed in the preceding validation run.
-- [x] Pass all 40 Edge browser tests, including navigation, viewport bounds at eight widths, catalogue flows, all-category homepage links, mobile filtering, keyboard focus, disabled-auth boundaries, axe scans, and touch emulation.
-- [x] Add separate UI review tooling, refresh all 18 desktop/mobile captures after UI refinements, and document manual acceptance procedures; visual approval remains pending.
+- [x] Pass latest lint, TypeScript, and 163 application tests. Production build and seven mocked security-probe tests passed at the preceding implementation milestone; not rerun for the latest test-only change.
+- [x] Pass all 52 Edge browser tests, including the existing 49 regressions and three isolated native specification-form checks.
+- [x] Add separate UI review tooling, refresh all 26 desktop/mobile captures including information pages and the current footer, and document manual acceptance procedures; visual approval remains pending.
 - [x] Add 15 mocked dealer account server-rendering tests; these do not validate live authentication, RLS, or browser interactions.
 - [x] Commit and push storefront milestone `97e577a` and regression milestone `bc4fa08` to `origin/main`.
 
@@ -47,14 +47,20 @@ Checked items mean the stated implementation or validation is complete, not that
 - [ ] Build protected staff admin for catalogue, stock, prices, visibility, dealer provisioning/approval/suspension, and owner-only staff permissions.
 - [x] Implement gated public product-detail editing, stock/publication editing, owner audit viewer, and bounded product audit migration; database verification pending.
 - [x] Implement browser-local stock CSV preview and protected, bounded stock/publication export.
-- [ ] Add image uploads/storage policies, category-specific guided forms, CSV import writes, and bulk updates.
+- [x] Implement confirmed, read-only stock CSV database comparison with exact SKU matching, bounded reads, completeness checks, and local helper/action tests; no import writes.
+- [x] Harden CSV comparison interactions with retained inputs, pending controls, stale-result hiding, generic interrupted-request feedback, and seven isolated DOM tests.
+- [x] Harden local CSV preview with stale-result clearing, accessible busy state, and seven isolated DOM tests for file validation, pending controls, read failure/retry, and display limits.
+- [ ] Verify enabled CSV comparison/preview browser interactions and hosted staff access/RLS; local tests do not complete this acceptance.
+- [x] Implement guided public specification templates for all twelve categories with preserved custom JSON and local interaction coverage; enabled staff browser acceptance remains pending.
+- [ ] Add image uploads/storage policies, CSV import writes, and bulk updates.
 - [ ] Validate a repeatable 1,000+ record database seed, performance, imports, and non-developer staff workflows.
 
 ### Remaining — business content and launch
 
 - [ ] Confirm GST treatment, price-list policy, staff/dealer counts, and expected traffic.
 - [ ] Supply verified catalogue/specifications, actual product photos, branding, contacts, address, hours, and legal business details.
-- [ ] Add about/visit/contact and privacy pages; complete production SEO, sitemap, and canonical/filter-indexing strategy.
+- [x] Add about/visit/contact and draft privacy pages with explicit unverified-business disclosures, inactive contact destinations, footer links, and automated browser coverage.
+- [ ] Approve production privacy content and verified business details; complete production SEO, sitemap, and canonical/filter-indexing strategy.
 - [ ] Select commercial-eligible hosting, domain, email provider, quota monitoring, and backup/restore ownership.
 - [ ] Complete launch acceptance and staff handover; remove demo content/noindex only after approval.
 - [ ] Later phase: implement and validate the compatibility-aware PC builder separately.
@@ -67,6 +73,90 @@ Checked items mean the stated implementation or validation is complete, not that
 4. Run enabled dealer/staff browser acceptance after backend verification, then complete the remaining administration workflows and launch requirements.
 
 Keep demo/noindex safeguards and all protected feature gates disabled until their respective acceptance requirements pass. The refreshed review evidence is available through `npx playwright show-report playwright-report/ui-review`. No commit or push is included in this plan update.
+
+## Read-only pagination verification tooling — latest
+
+- [x] Add `npm run verify:pagination`: anonymous GET-only REST pagination checks using public configuration, pages of 100 and a 2,000-product ceiling.
+- [x] Require exact counts, complete pages, stable counts, unique ordered UUIDs and published-only public fields; insufficient multi-page fixtures fail without claiming verification.
+- [x] Add six mocked pagination tests; all 13 mocked security-probe tests, lint, TypeScript and diff whitespace checks passed.
+- [x] Document prerequisites and limits in `docs/backend-verification.md`; correct `supabase/README.md` to include the audit migration and current gated feature status.
+- Hosted probe execution, migration application, SQL/direct API role tests and Auth configuration review remain pending. Stable REST counts do not establish a transactional snapshot, application search correctness, performance or RLS security.
+- Application tests, production build and browser regressions were not rerun for this tooling milestone. Previous results remain historical evidence.
+- No hosted requests, migrations, account/data changes, feature-gate changes, commits or pushes performed.
+
+## Native specification-form browser verification — previous milestone
+
+- [x] Add three Edge tests using the actual specification editor's server-rendered markup in an isolated browser document, without adding an application route or bypassing authentication.
+- [x] Verify that collapsed advanced details submit only the named JSON field, disabled specifications are omitted from native FormData, and native fieldset disable/re-enable preserves edited JSON.
+- [x] Pass all 52 Edge browser tests. TypeScript and lint also passed during this milestone.
+- These checks do not hydrate React or exercise authenticated staff pages, server actions, authorization, or hosted RLS. Native DOM property changes are not React prop-transition acceptance.
+- Application tests and production build were not rerun for this browser-test-only milestone; the preceding 163 application tests remain historical evidence.
+- Protected gates and demo/noindex safeguards remain unchanged. No hosted operations, commits, or pushes performed.
+
+## Specification editor form-state coverage — previous milestone
+
+- [x] Add three isolated DOM tests for the single named JSON payload with collapsed advanced details, explicitly disabled controls with preserved content, and edit preservation across writable/read-only transitions.
+- [x] Pass all 163 application tests, lint, TypeScript, and diff whitespace checks.
+- Happy DOM's FormData implementation includes disabled textareas. These local tests therefore do not establish native browser disabled-field omission; no component workaround or dependency patch was introduced.
+- [x] Verify native disabled-field omission in Edge using isolated server-rendered component markup; see the later browser verification milestone above.
+- [ ] Complete hydrated, enabled staff-page browser acceptance after backend verification.
+- Production build, browser regressions, and mocked security-probe tests were not rerun for this test-only milestone; their previous results remain historical evidence.
+- Protected gates and demo/noindex safeguards remain unchanged. No hosted operations, commits, or pushes performed.
+
+## Local CSV preview interaction hardening — previous milestone
+
+- Local file preview now clears stale results when file selection changes and exposes its reading state through `aria-busy`.
+- Added seven isolated DOM tests covering missing/empty and oversized files, replacement/cancellation, pending controls, read failures and retry, rejected markup-like SKUs, and row/error display limits.
+- Validation passed: all 160 application tests, seven mocked security-probe tests, lint, TypeScript, production build, and diff whitespace checks. A duplicate build attempt encountered the build lock; the other build completed successfully.
+- Browser regressions were not rerun for this milestone. Isolated DOM tests do not establish enabled staff browser acceptance or hosted security verification.
+- Protected gates and demo/noindex safeguards remain unchanged. No hosted operations, commits, or pushes performed.
+
+## CSV comparison interaction hardening — previous milestone
+
+- Preserved CSV text and confirmation through submissions using controlled inputs and explicit validated React-transition dispatch, avoiding automatic action-form resets.
+- Added generic interrupted-request feedback without provider diagnostics, with retained inputs for retry. Pending requests disable controls; input changes hide obsolete results.
+- Added seven isolated DOM interaction tests for exact payloads, confirmation, pending states, stale results, escaped errors and retry recovery. These use a mocked action, not hosted Supabase or enabled staff browser sessions.
+- Validation passed: lint, TypeScript, 153 application tests, seven mocked security-probe tests, production build, all 49 Edge browser regressions and diff whitespace checks. Browser regressions exercise public pages and disabled administration boundaries, not enabled staff interactions.
+- Protected gates remain disabled. No hosted changes, migrations, provisioning, emails, commits or pushes performed.
+
+## Read-only stock CSV comparison — latest
+
+- Added a separately confirmed server comparison alongside browser-local file preview. It revalidates CSV and current staff access before selecting only SKU, publication and availability through the session RLS client.
+- Exact case-sensitive matching reports changed, unchanged and missing rows. Ambiguous catalogue SKUs, unsupported fields, incomplete reads, changed counts and catalogues above 2,000 products fail without partial results. Reads use pages of at most 500 rows.
+- Summary counts cover all submitted valid rows; details show the first 25. Editing inputs hides previous results. No import writes, locks, transactional snapshot or durable authorization token are provided.
+- Added 12 helper/action tests for matching, authorization, confirmation, validation, completeness and diagnostic secrecy. Updated CSV instructions, draft privacy disclosure and owner-review queue.
+- Final validation passed: lint, TypeScript, 146 application tests, production build, all 49 Edge browser regressions and diff whitespace checks. Seven mocked security-probe tests passed in the preceding validation run.
+- Enabled comparison browser interaction and hosted database/RLS verification remain pending. Transactional bulk import remains unimplemented. Protected gates and demo/noindex safeguards remain unchanged.
+- No hosted changes, migrations, provisioning, emails, commits or pushes performed.
+
+## Guided specification editor — latest
+
+- Integrated public specification templates for all twelve categories into draft creation and public-detail editing. Staff explicitly select a template; selection never changes the category, invents values, or validates compatibility.
+- Preserved existing/custom JSON and invalid legacy text. Enforced 50-entry, key/value and total serialized-size limits; rejected guided edits preserve the previous payload and announce errors.
+- Added unique field IDs, explicit disabled controls, and automatic advanced-JSON expansion for invalid data or rejected edits.
+- Added helper/rendering tests and seven isolated React DOM interaction tests using development-only `happy-dom`. Added Vitest alias resolution. npm installation reported zero vulnerabilities; Vitest emits a non-failing future native-config-loader warning.
+- Validation passed: lint, TypeScript, all 134 application tests, seven mocked security-probe tests, production build, all 49 Edge browser regressions, and diff whitespace checks.
+- DOM interaction tests are not enabled staff browser acceptance. Browser regressions keep authentication disabled. Native disabled-field form submission, enabled staff usability, hosted database writes/RLS, and manual acceptance remain unverified.
+- Updated staff workflow documentation and created `docs/owner-review.md` for deferred owner feedback and release prerequisites. Routine local implementation continues without waiting for owner feedback; this does not mark external verification complete.
+- No hosted changes, provisioning, email sends, feature-gate changes, commits, or pushes performed. Demo/noindex safeguards remain unchanged.
+
+## UI review evidence refresh — latest
+
+- Expanded the separate review suite with `/about`, `/visit`, `/contact`, and `/privacy` at both desktop and mobile widths, increasing coverage from 18 to 26 captures.
+- Refreshed all 26 captures against the current shared footer and updated `docs/ui-acceptance.md` with the evidence scope and validation result.
+- Validation passed: production build and all 26 review-capture tests. These tests generate evidence only; they do not perform direct reference comparison or establish visual/accessibility acceptance.
+- Seven-reference mapping/comparison, owner approval, actual 200% browser zoom, manual screen-reader review, physical-device testing, and enabled protected-page acceptance remain pending.
+- No hosted changes, feature-gate changes, commits, or pushes performed. Demo/noindex safeguards remain unchanged.
+
+## Information pages and accessibility follow-up — latest
+
+- Added `/about`, `/visit`, `/contact`, and `/privacy`, linked from the shared footer. Business identity, address, hours, contact destinations and GST remain explicitly unverified; no invented contacts, map, enquiry form, or legal approval is implied.
+- Privacy content is a draft describing search URLs, conditional account/session processing, local CSV preview, and infrastructure/retention decisions still requiring review.
+- Added nine Edge browser regressions covering the four pages at mobile/desktop widths, disclosures, noindex metadata, inactive contact destinations, viewport bounds, WCAG-tagged axe scans, and footer navigation.
+- The new scans identified a shared-logo label/content mismatch. Added an explicit space between the logo words; the complete browser suite subsequently passed.
+- Validation passed: lint, TypeScript, 112 application tests, seven mocked security-probe tests, production build, and all 49 browser tests. Automated scans do not replace manual accessibility acceptance. Existing separate UI review captures have not been refreshed for this footer change.
+- Full administration, uploads/storage, CSV import writes/bulk updates, database seed/performance validation, production SEO, and later-phase builder remain unimplemented or incomplete. Live database/RLS/Auth/email checks, owner design approval, actual browser zoom, screen-reader and physical-device acceptance, verified business content, hosting/domain/SMTP selection and launch handover remain pending.
+- No hosted migrations, data writes, invitations, email sends, commits, or pushes performed. Protected feature gates and demo/noindex safeguards remain unchanged.
 
 ## Public UI completion pass — latest
 

@@ -1,6 +1,26 @@
 # Mars Computers — Website Plan
 
-Status: Implementation underway with Next.js and the approved Supabase-only backend. Public demo catalogue is implemented; UI-first retail redesign is underway before authentication and staff administration.
+Status: Public demo storefront and information pages are implemented with Next.js and the approved Supabase-only backend. Dealer authentication, private account price lookup, and initial staff workflows are implemented but disabled pending hosted security verification. `plan.md` is the current status source of truth; historical milestones below may describe superseded states.
+
+## Read-only CSV comparison — current milestone
+
+- Added explicitly confirmed server-side CSV comparison alongside local file preview, using current staff access and session RLS reads of SKU/status/availability only.
+- Added exact SKU matching, changed/unchanged/missing summaries, stale-result hiding, bounded pagination and fail-closed completeness checks. No import mutation is implemented.
+- Validation passed: lint, TypeScript, 146 application tests, seven mocked security-probe tests, production build and 49 Edge browser regressions before final documentation/privacy wording updates.
+- Enabled comparison browser interaction, hosted RLS, transactional bulk importing and manual acceptance remain pending. Protected gates remain disabled.
+- Updated CSV workflow, draft privacy disclosure and `docs/owner-review.md`. No hosted changes, provisioning, emails, commits or pushes performed.
+
+## Guided specification editor — previous milestone
+
+- Draft creation and public-detail editing now include guided public specification templates for all twelve categories, with advanced JSON for custom entries and deletion.
+- Template selection does not change category or validate compatibility. Custom/legacy values are preserved; rejected oversized edits announce errors without replacing the previous payload.
+- Added unique control IDs, explicit disabled states, helper/rendering tests and seven isolated React DOM interaction tests. Development-only `happy-dom` supports interaction tests; Vitest aliases now resolve application imports.
+- Validation passed: lint, TypeScript, 134 application tests, seven mocked security-probe tests, production build, all 49 Edge browser tests, and diff whitespace checks.
+- Vitest currently emits a non-failing warning about future native config loading of ESM syntax in `vitest.config.ts`.
+- These tests do not prove hosted security or enabled staff browser usability. Native disabled-field submission, live RLS/Auth/email, direct reference comparison, owner visual approval, actual browser zoom, screen-reader and physical-device checks remain pending.
+- Deferred feedback and release decisions are tracked in `docs/owner-review.md`; staff instructions are in `docs/staff-catalogue-workflow.md`.
+- Protected gates remain disabled and demo/noindex safeguards remain intact. No hosted changes, provisioning, emails, commits, or pushes performed.
+
 
 ## Catalogue regression milestone — latest
 
